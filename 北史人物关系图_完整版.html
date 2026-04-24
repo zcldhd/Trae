@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>北史人物关系图 - 完整版</title>
+    <style>
+        body {
+            font-family: "SimSun", "Songti SC", serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+        #main {
+            width: 100%;
+            height: 95vh;
+            background-color: #fff;
+        }
+        .legend-container {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(255,255,255,0.95);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 4px 0;
+            font-size: 12px;
+        }
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .info-panel {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(255,255,255,0.95);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+            max-width: 350px;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+        .info-panel h3 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            color: #333;
+        }
+        .info-panel p {
+            margin: 5px 0;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        .search-box {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255,255,255,0.95);
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        .search-box input {
+            padding: 8px;
+            width: 200px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .search-box button {
+            padding: 8px 15px;
+            margin-left: 5px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .stats-box {
+            position: absolute;
+            top: 60px;
+            right: 10px;
+            background: rgba(255,255,255,0.95);
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div id="main"></div>
+    <div class="legend-container">
+        <h3 style="margin:0 0 10px 0;font-size:14px;">图例</h3>
+        <div class="legend-item"><div class="legend-color" style="background:#e74c3c;"></div><span>魏皇室（拓跋氏/元氏）</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#3498db;"></div><span>齐皇室（高氏）</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#2ecc71;"></div><span>周皇室（宇文氏）</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#9b59b6;"></div><span>隋皇室（杨氏）</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#f39c12;"></div><span>崔氏家族</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#e67e22;"></div><span>卢氏家族</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#d35400;"></div><span>李氏家族</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#1abc9c;"></div><span>后妃</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#16a085;"></div><span>外戚</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#27ae60;"></div><span>魏宗室诸王</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#2980b9;"></div><span>齐宗室诸王</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#8e44ad;"></div><span>周宗室诸王</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#c0392b;"></div><span>魏重要大臣</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#34495e;"></div><span>齐重要大臣</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#7f8c8d;"></div><span>周重要大臣</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#95a5a6;"></div><span>隋重要大臣</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#f1c40f;"></div><span>尔朱氏</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#e91e63;"></div><span>斛律氏</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#00bcd4;"></div><span>独孤氏</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#ff5722;"></div><span>尉迟氏</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#607d8b;"></div><span>儒林/文苑</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#009688;"></div><span>孝行/节义</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#3f51b5;"></div><span>循吏/酷吏</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#e84e40;"></div><span>隐逸/艺术</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#5d4037;"></div><span>恩幸/列女</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#455a64;"></div><span>僭伪附庸</span></div>
+        <div class="legend-item"><div class="legend-color" style="background:#37474f;"></div><span>周边民族</span></div>
+    </div>
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="搜索人物名称...">
+        <button id="searchBtn">搜索</button>
+        <button id="resetHighlight" style="display:none;">重置高亮</button>
+    </div>
+    <div class="stats-box" id="statsBox">
+        <strong>统计信息</strong><br>
+        节点数: <span id="nodeCount">0</span><br>
+        连线数: <span id="linkCount">0</span>
+    </div>
+    <div class="info-panel" id="infoPanel">
+        <h3>人物信息</h3>
+        <p>点击节点查看详细信息</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script>
+        var myChart = echarts.init(document.getElementById('main'));
+
+        var categories = [
+            { name: '魏皇室', itemStyle: { color: '#e74c3c' } },
+            { name: '齐皇室', itemStyle: { color: '#3498db' } },
+            { name: '周皇室', itemStyle: { color: '#2ecc71' } },
+            { name: '隋皇室', itemStyle: { color: '#9b59b6' } },
+            { name: '崔氏家族', itemStyle: { color: '#f39c12' } },
+            { name: '卢氏家族', itemStyle: { color: '#e67e22' } },
+            { name: '李氏家族', itemStyle: { color: '#d35400' } },
+            { name: '后妃', itemStyle: { color: '#1abc9c' } },
+            { name: '外戚', itemStyle: { color: '#16a085' } },
+            { name: '魏宗室诸王', itemStyle: { color: '#27ae60' } },
+            { name: '齐宗室诸王', itemStyle: { color: '#2980b9' } },
+            { name: '周宗室诸王', itemStyle: { color: '#8e44ad' } },
+            { name: '魏重要大臣', itemStyle: { color: '#c0392b' } },
+            { name: '齐重要大臣', itemStyle: { color: '#34495e' } },
+            { name: '周重要大臣', itemStyle: { color: '#7f8c8d' } },
+            { name: '隋重要大臣', itemStyle: { color: '#95a5a6' } },
+            { name: '尔朱氏', itemStyle: { color: '#f1c40f' } },
+            { name: '斛律氏', itemStyle: { color: '#e91e63' } },
+            { name: '独孤氏', itemStyle: { color: '#00bcd4' } },
+            { name: '尉迟氏', itemStyle: { color: '#ff5722' } },
+            { name: '儒林文苑', itemStyle: { color: '#607d8b' } },
+            { name: '孝行节义', itemStyle: { color: '#009688' } },
+            { name: '循吏酷吏', itemStyle: { color: '#3f51b5' } },
+            { name: '隐逸艺术', itemStyle: { color: '#e84e40' } },
+            { name: '恩幸列女', itemStyle: { color: '#5d4037' } },
+            { name: '僭伪附庸', itemStyle: { color: '#455a64' } },
+            { name: '周边民族', itemStyle: { color: '#37474f' } }
+        ];
+
+        var nodes = [
+            { id: '拓跋部', name: '拓跋部', category: 0, symbolSize: 60, info: '鲜卑拓跋部早期首领，北魏皇室的先祖。' },
+            { id: '拓跋毛', name: '拓跋毛', category: 0, symbolSize: 25, info: '鲜卑拓跋部首领，追尊成皇帝。' },
+            { id: '拓跋贷', name: '拓跋贷', category: 0, symbolSize: 20, info: '鲜卑拓跋部首领，追尊节皇帝。' },
+            { id: '拓跋观', name: '拓跋观', category: 0, symbolSize: 20, info: '鲜卑拓跋部首领，追尊庄皇帝。' },
+            { id: '拓跋楼', name: '拓跋楼', category: 0, symbolSize: 20, info: '鲜卑拓跋部首领，追尊明皇帝。' },
+            { id: '拓跋越', name: '拓跋越', category: 0, symbolSize: 20, info: '鲜卑拓跋部首领，追尊安皇帝。' },
+            { id: '拓跋推寅', name: '拓跋推寅', category: 0, symbolSize: 20, info: '鲜卑拓跋部首领，追尊宣皇帝。' },
+            { id: '拓跋利', name: '拓跋利', category: 0, symbolSize: 20, info: '鲜卑拓跋部首领，追尊景皇帝。' },
+            { id: '拓跋俟', name: '拓跋俟', category: 0, symbolSize: 20, info: '鲜卑拓跋部首领，追尊元皇帝。' },
+            { id: '拓跋肆', name: '拓跋肆', category: 0, symbolSize: 20, info: '鲜卑拓跋部首领，追尊和皇帝。' },
+            { id: '拓跋机', name: '拓跋机', category: 0, symbolSize: 20, info: '鲜卑拓跋部首领，追尊定皇帝。' },
+            { id: '拓跋盖', name: '拓跋盖', category: 0, symbolSize: 20, info: '鲜卑拓跋部首领，追尊僖皇帝。' },
+            { id: '拓跋侩', name: '拓跋侩', category: 0, symbolSize: 20, info: '鲜卑拓跋部首领，追尊威皇帝。' },
+            { id: '拓跋邻', name: '拓跋邻', category: 0, symbolSize: 20, info: '鲜卑拓跋部首领，追尊献皇帝。' },
+            { id: '拓跋诘汾', name: '拓跋诘汾', category: 0, symbolSize: 25, info: '鲜卑拓跋部首领，追尊圣武皇帝。' },
+            { id: '拓跋力微', name: '拓跋力微', category: 0, symbolSize: 40, info: '鲜卑拓跋部首领，神元皇帝，建立拓跋部落联盟。' },
+            { id: '拓跋沙漠汗', name: '拓跋沙漠汗', category: 0, symbolSize: 25, info: '拓跋力微子，追尊文皇帝。' },
+            { id: '拓跋悉鹿', name: '拓跋悉鹿', category: 0, symbolSize: 20, info: '拓跋力微子，追尊章皇帝。' },
+            { id: '拓跋绰', name: '拓跋绰', category: 0, symbolSize: 20, info: '拓跋力微子，追尊平皇帝。' },
+            { id: '拓跋弗', name: '拓跋弗', category: 0, symbolSize: 20, info: '拓跋沙漠汗子，追尊思皇帝。' },
+            { id: '拓跋禄官', name: '拓跋禄官', category: 0, symbolSize: 25, info: '拓跋力微子，将拓跋部分为三部。' },
+            { id: '拓跋猗迤', name: '拓跋猗迤', category: 0, symbolSize: 25, info: '拓跋沙漠汗子，统一中部。' },
+            { id: '拓跋猗卢', name: '拓跋猗卢', category: 0, symbolSize: 35, info: '拓跋沙漠汗子，统一拓跋三部，封代王。' },
+            { id: '拓跋普根', name: '拓跋普根', category: 0, symbolSize: 20, info: '拓跋猗迤子，代王。' },
+            { id: '拓跋始生', name: '拓跋始生', category: 0, symbolSize: 15, info: '拓跋普根子，代王。' },
+            { id: '拓跋郁律', name: '拓跋郁律', category: 0, symbolSize: 30, info: '拓跋弗子，追尊平文皇帝。' },
+            { id: '拓跋贺傉', name: '拓跋贺傉', category: 0, symbolSize: 20, info: '拓跋猗卢子，追尊惠皇帝。' },
+            { id: '拓跋纥那', name: '拓跋纥那', category: 0, symbolSize: 20, info: '拓跋猗卢子，追尊炀皇帝。' },
+            { id: '拓跋翳槐', name: '拓跋翳槐', category: 0, symbolSize: 25, info: '拓跋郁律子，追尊烈皇帝。' },
+            { id: '拓跋什翼犍', name: '拓跋什翼犍', category: 0, symbolSize: 40, info: '拓跋郁律子，昭成皇帝，建立代国。' },
+            { id: '拓跋寔君', name: '拓跋寔君', category: 9, symbolSize: 20, info: '拓跋什翼犍庶长子，杀父篡位。' },
+            { id: '拓跋翰', name: '拓跋翰', category: 9, symbolSize: 20, info: '拓跋什翼犍子，秦王。' },
+            { id: '拓跋珪', name: '拓跋珪', category: 0, symbolSize: 55, info: '道武帝，北魏开国皇帝。' },
+            { id: '拓跋嗣', name: '拓跋嗣', category: 0, symbolSize: 50, info: '明元帝，北魏第二位皇帝。' },
+            { id: '拓跋焘', name: '拓跋焘', category: 0, symbolSize: 55, info: '太武帝，统一北方。' },
+            { id: '拓跋晃', name: '拓跋晃', category: 0, symbolSize: 40, info: '景穆帝，太子，追尊。' },
+            { id: '拓跋濬', name: '拓跋濬', category: 0, symbolSize: 45, info: '文成帝，北魏第四位皇帝。' },
+            { id: '拓跋弘', name: '拓跋弘', category: 0, symbolSize: 45, info: '献文帝，禅位后称太上皇。' },
+            { id: '元宏', name: '元宏', category: 0, symbolSize: 60, info: '孝文帝，推行汉化改革。' },
+            { id: '元恪', name: '元恪', category: 0, symbolSize: 50, info: '宣武帝，北魏第七位皇帝。' },
+            { id: '元诩', name: '元诩', category: 0, symbolSize: 45, info: '孝明帝，在位期间胡太后专权。' },
+            { id: '元子攸', name: '元子攸', category: 0, symbolSize: 45, info: '孝庄帝，诛杀尔朱荣。' },
+            { id: '元恭', name: '元恭', category: 0, symbolSize: 35, info: '节闵帝，被高欢所废。' },
+            { id: '元朗', name: '元朗', category: 0, symbolSize: 30, info: '废帝，被高欢所废。' },
+            { id: '元修', name: '元修', category: 0, symbolSize: 45, info: '孝武帝，投奔宇文泰，北魏分裂。' },
+            { id: '元宝炬', name: '元宝炬', category: 0, symbolSize: 40, info: '文帝，西魏第一位皇帝。' },
+            { id: '元钦', name: '元钦', category: 0, symbolSize: 30, info: '废帝，西魏第二位皇帝。' },
+            { id: '拓跋廓', name: '拓跋廓', category: 0, symbolSize: 35, info: '恭帝，西魏第三位皇帝。' },
+            { id: '元善见', name: '元善见', category: 0, symbolSize: 40, info: '孝静帝，东魏唯一皇帝。' },
+
+            { id: '拓跋绍', name: '拓跋绍', category: 9, symbolSize: 25, info: '道武七王，清河王，杀拓跋珪。' },
+            { id: '拓跋熙', name: '拓跋熙', category: 9, symbolSize: 25, info: '道武七王，阳平王。' },
+            { id: '拓跋曜', name: '拓跋曜', category: 9, symbolSize: 25, info: '道武七王，河南王。' },
+            { id: '拓跋脩', name: '拓跋脩', category: 9, symbolSize: 20, info: '道武七王，河间王。' },
+            { id: '拓跋处文', name: '拓跋处文', category: 9, symbolSize: 20, info: '道武七王，长乐王。' },
+            { id: '拓跋连', name: '拓跋连', category: 9, symbolSize: 20, info: '道武七王，广平王。' },
+            { id: '拓跋黎', name: '拓跋黎', category: 9, symbolSize: 20, info: '道武七王，京兆王。' },
+            { id: '拓跋丕', name: '拓跋丕', category: 9, symbolSize: 25, info: '明元六王，乐平王。' },
+            { id: '拓跋弥', name: '拓跋弥', category: 9, symbolSize: 20, info: '明元六王，安定王。' },
+            { id: '拓跋范', name: '拓跋范', category: 9, symbolSize: 25, info: '明元六王，乐安王。' },
+            { id: '拓跋健', name: '拓跋健', category: 9, symbolSize: 25, info: '明元六王，永昌王。' },
+            { id: '拓跋崇', name: '拓跋崇', category: 9, symbolSize: 20, info: '明元六王，建宁王。' },
+            { id: '拓跋俊', name: '拓跋俊', category: 9, symbolSize: 20, info: '明元六王，新兴王。' },
+            { id: '拓跋伏罗', name: '拓跋伏罗', category: 9, symbolSize: 20, info: '太武五王，晋王。' },
+            { id: '拓跋翰2', name: '拓跋翰', category: 9, symbolSize: 20, info: '太武五王，东平王。' },
+            { id: '拓跋谭', name: '拓跋谭', category: 9, symbolSize: 20, info: '太武五王，临淮王。' },
+            { id: '拓跋建', name: '拓跋建', category: 9, symbolSize: 20, info: '太武五王，广阳王。' },
+            { id: '拓跋余', name: '拓跋余', category: 9, symbolSize: 25, info: '太武五王，南安王，曾被立为帝。' },
+
+            { id: '拓跋新成', name: '拓跋新成', category: 9, symbolSize: 25, info: '景穆十二王，阳平王。' },
+            { id: '拓跋子推', name: '拓跋子推', category: 9, symbolSize: 25, info: '景穆十二王，京兆王。' },
+            { id: '拓跋小新成', name: '拓跋小新成', category: 9, symbolSize: 20, info: '景穆十二王，济阴王。' },
+            { id: '拓跋天赐', name: '拓跋天赐', category: 9, symbolSize: 20, info: '景穆十二王，汝阴王。' },
+            { id: '拓跋万寿', name: '拓跋万寿', category: 9, symbolSize: 20, info: '景穆十二王，乐良王。' },
+            { id: '拓跋洛侯', name: '拓跋洛侯', category: 9, symbolSize: 20, info: '景穆十二王，广平王。' },
+            { id: '拓跋云', name: '拓跋云', category: 9, symbolSize: 25, info: '景穆十二王，任城王。' },
+            { id: '拓跋桢', name: '拓跋桢', category: 9, symbolSize: 20, info: '景穆十二王，南安王。' },
+            { id: '拓跋长寿', name: '拓跋长寿', category: 9, symbolSize: 20, info: '景穆十二王，城阳王。' },
+            { id: '拓跋太洛', name: '拓跋太洛', category: 9, symbolSize: 20, info: '景穆十二王，章武王。' },
+            { id: '拓跋胡兒', name: '拓跋胡兒', category: 9, symbolSize: 20, info: '景穆十二王，乐陵王。' },
+            { id: '拓跋休', name: '拓跋休', category: 9, symbolSize: 20, info: '景穆十二王，安定王。' },
+
+            { id: '拓跋长乐', name: '拓跋长乐', category: 9, symbolSize: 25, info: '文成五王，安乐王。' },
+            { id: '拓跋略', name: '拓跋略', category: 9, symbolSize: 20, info: '文成五王，广川王。' },
+            { id: '拓跋简', name: '拓跋简', category: 9, symbolSize: 20, info: '文成五王，齐郡王。' },
+            { id: '拓跋若', name: '拓跋若', category: 9, symbolSize: 20, info: '文成五王，河间王。' },
+            { id: '拓跋猛', name: '拓跋猛', category: 9, symbolSize: 20, info: '文成五王，安丰王。' },
+            { id: '元禧', name: '元禧', category: 9, symbolSize: 25, info: '献文六王，咸阳王。' },
+            { id: '元干', name: '元干', category: 9, symbolSize: 25, info: '献文六王，赵郡王。' },
+            { id: '元雍', name: '元雍', category: 9, symbolSize: 25, info: '献文六王，高阳王。' },
+            { id: '元羽', name: '元羽', category: 9, symbolSize: 25, info: '献文六王，广陵王。' },
+            { id: '元勰', name: '元勰', category: 9, symbolSize: 25, info: '献文六王，彭城王。' },
+            { id: '元详', name: '元详', category: 9, symbolSize: 25, info: '献文六王，北海王。' },
+            { id: '元恂', name: '元恂', category: 9, symbolSize: 20, info: '孝文六王，废太子。' },
+            { id: '元愉', name: '元愉', category: 9, symbolSize: 20, info: '孝文六王，京兆王。' },
+            { id: '元怿', name: '元怿', category: 9, symbolSize: 25, info: '孝文六王，清河王。' },
+            { id: '元怀', name: '元怀', category: 9, symbolSize: 20, info: '孝文六王，广平王。' },
+            { id: '元悦', name: '元悦', category: 9, symbolSize: 20, info: '孝文六王，汝南王。' },
+            { id: '元恌', name: '元恌', category: 9, symbolSize: 15, info: '孝文六王，殇王。' },
+
+            { id: '高欢', name: '高欢', category: 1, symbolSize: 55, info: '神武帝，北齐奠基人。' },
+            { id: '高澄', name: '高澄', category: 1, symbolSize: 50, info: '文襄帝，高欢长子。' },
+            { id: '高洋', name: '高洋', category: 1, symbolSize: 55, info: '文宣帝，北齐开国皇帝。' },
+            { id: '高殷', name: '高殷', category: 1, symbolSize: 35, info: '废帝，北齐第二位皇帝。' },
+            { id: '高演', name: '高演', category: 1, symbolSize: 50, info: '孝昭帝，北齐第三位皇帝。' },
+            { id: '高湛', name: '高湛', category: 1, symbolSize: 50, info: '武成帝，北齐第四位皇帝。' },
+            { id: '高纬', name: '高纬', category: 1, symbolSize: 45, info: '后主，北齐第五位皇帝。' },
+            { id: '高恒', name: '高恒', category: 1, symbolSize: 30, info: '幼主，北齐末代皇帝。' },
+
+            { id: '高浚', name: '高浚', category: 10, symbolSize: 25, info: '神武诸子，永安王。' },
+            { id: '高浟', name: '高浟', category: 10, symbolSize: 25, info: '神武诸子，彭城王。' },
+            { id: '高涣', name: '高涣', category: 10, symbolSize: 25, info: '神武诸子，上党王。' },
+            { id: '高湝', name: '高湝', category: 10, symbolSize: 25, info: '神武诸子，任城王。' },
+            { id: '高湜', name: '高湜', category: 10, symbolSize: 20, info: '神武诸子，高阳王。' },
+            { id: '高润', name: '高润', category: 10, symbolSize: 20, info: '神武诸子，冯翊王。' },
+            { id: '高洽', name: '高洽', category: 10, symbolSize: 20, info: '神武诸子，汉阳王。' },
+            { id: '高孝琬', name: '高孝琬', category: 10, symbolSize: 25, info: '文襄诸子，河间王。' },
+            { id: '高孝瑜', name: '高孝瑜', category: 10, symbolSize: 20, info: '文襄诸子，河南王。' },
+            { id: '高孝珩', name: '高孝珩', category: 10, symbolSize: 20, info: '文襄诸子，广宁王。' },
+            { id: '高长恭', name: '高长恭', category: 10, symbolSize: 30, info: '文襄诸子，兰陵王，著名军事家。' },
+            { id: '高延宗', name: '高延宗', category: 10, symbolSize: 25, info: '文襄诸子，安德王。' },
+            { id: '高绍信', name: '高绍信', category: 10, symbolSize: 20, info: '文襄诸子，渔阳王。' },
+            { id: '高绍德', name: '高绍德', category: 10, symbolSize: 20, info: '文宣诸子，太原王。' },
+            { id: '高绍义', name: '高绍义', category: 10, symbolSize: 20, info: '文宣诸子，范阳王。' },
+            { id: '高俨', name: '高俨', category: 10, symbolSize: 25, info: '武成诸子，琅邪王。' },
+            { id: '高绰', name: '高绰', category: 10, symbolSize: 20, info: '武成诸子，南阳王。' },
+            { id: '高仁英', name: '高仁英', category: 10, symbolSize: 20, info: '武成诸子，高平王。' },
+            { id: '高恪', name: '高恪', category: 10, symbolSize: 20, info: '后主诸子，东平王。' },
+
+            { id: '高琛', name: '高琛', category: 10, symbolSize: 25, info: '赵郡王，高欢弟。' },
+            { id: '高睿', name: '高睿', category: 10, symbolSize: 20, info: '赵郡王，高琛子。' },
+            { id: '高岳', name: '高岳', category: 10, symbolSize: 25, info: '清河王，高欢从弟。' },
+            { id: '高劢', name: '高劢', category: 10, symbolSize: 20, info: '高岳子。' },
+            { id: '高归彦', name: '高归彦', category: 10, symbolSize: 20, info: '平秦王。' },
+            { id: '高思宗', name: '高思宗', category: 10, symbolSize: 20, info: '上洛王。' },
+            { id: '高思好', name: '高思好', category: 10, symbolSize: 20, info: '高思宗弟。' },
+            { id: '高元海', name: '高元海', category: 10, symbolSize: 20, info: '高思宗子。' },
+
+            { id: '宇文泰', name: '宇文泰', category: 2, symbolSize: 60, info: '文帝，北周奠基人。' },
+            { id: '宇文觉', name: '宇文觉', category: 2, symbolSize: 45, info: '孝闵帝，北周开国皇帝。' },
+            { id: '宇文毓', name: '宇文毓', category: 2, symbolSize: 50, info: '明帝，北周第二位皇帝。' },
+            { id: '宇文邕', name: '宇文邕', category: 2, symbolSize: 55, info: '武帝，灭北齐统一北方。' },
+            { id: '宇文赟', name: '宇文赟', category: 2, symbolSize: 45, info: '宣帝，北周第四位皇帝。' },
+            { id: '宇文阐', name: '宇文阐', category: 2, symbolSize: 35, info: '静帝，北周末代皇帝。' },
+
+            { id: '宇文颢', name: '宇文颢', category: 11, symbolSize: 30, info: '邵惠公，宇文泰兄。' },
+            { id: '宇文什肥', name: '宇文什肥', category: 11, symbolSize: 20, info: '宇文颢子。' },
+            { id: '宇文导', name: '宇文导', category: 11, symbolSize: 20, info: '宇文颢子。' },
+            { id: '宇文护', name: '宇文护', category: 11, symbolSize: 35, info: '宇文颢子，北周权臣。' },
+            { id: '宇文连', name: '宇文连', category: 11, symbolSize: 20, info: '杞简公，宇文泰兄。' },
+            { id: '宇文洛生', name: '宇文洛生', category: 11, symbolSize: 25, info: '莒庄公，宇文泰兄。' },
+            { id: '宇文仲', name: '宇文仲', category: 11, symbolSize: 20, info: '虞国公，宇文泰从兄。' },
+            { id: '宇文测', name: '宇文测', category: 11, symbolSize: 20, info: '广川公，宇文泰族子。' },
+            { id: '宇文深', name: '宇文深', category: 11, symbolSize: 20, info: '宇文测弟。' },
+            { id: '宇文孝伯', name: '宇文孝伯', category: 11, symbolSize: 20, info: '宇文深子。' },
+            { id: '宇文神举', name: '宇文神举', category: 11, symbolSize: 25, info: '东平公，宇文泰族子。' },
+            { id: '宇文庆', name: '宇文庆', category: 11, symbolSize: 20, info: '宇文神举弟。' },
+
+            { id: '宇文震', name: '宇文震', category: 11, symbolSize: 20, info: '宋献公，宇文泰子。' },
+            { id: '宇文直', name: '宇文直', category: 11, symbolSize: 20, info: '卫剌王，宇文泰子。' },
+            { id: '宇文宪', name: '宇文宪', category: 11, symbolSize: 25, info: '齐炀王，宇文泰子。' },
+            { id: '宇文招', name: '宇文招', category: 11, symbolSize: 25, info: '赵僭王，宇文泰子。' },
+            { id: '宇文俭', name: '宇文俭', category: 11, symbolSize: 20, info: '谯孝王，宇文泰子。' },
+            { id: '宇文纯', name: '宇文纯', category: 11, symbolSize: 20, info: '陈惑王，宇文泰子。' },
+            { id: '宇文盛', name: '宇文盛', category: 11, symbolSize: 20, info: '越野王，宇文泰子。' },
+            { id: '宇文达', name: '宇文达', category: 11, symbolSize: 20, info: '代纮王，宇文泰子。' },
+            { id: '宇文通', name: '宇文通', category: 11, symbolSize: 20, info: '冀康公，宇文泰子。' },
+            { id: '宇文逌', name: '宇文逌', category: 11, symbolSize: 20, info: '滕闻王，宇文泰子。' },
+            { id: '宇文康', name: '宇文康', category: 11, symbolSize: 20, info: '纪厉王，宇文觉子。' },
+            { id: '宇文贤', name: '宇文贤', category: 11, symbolSize: 20, info: '毕剌王，宇文毓子。' },
+            { id: '宇文贞', name: '宇文贞', category: 11, symbolSize: 20, info: '丰王，宇文毓子。' },
+            { id: '宇文赞', name: '宇文赞', category: 11, symbolSize: 20, info: '汉王，宇文邕子。' },
+            { id: '宇文贽', name: '宇文贽', category: 11, symbolSize: 20, info: '秦王，宇文邕子。' },
+
+            { id: '杨坚', name: '杨坚', category: 3, symbolSize: 60, info: '文帝，隋朝开国皇帝。' },
+            { id: '杨广', name: '杨广', category: 3, symbolSize: 55, info: '炀帝，隋朝第二位皇帝。' },
+            { id: '杨侑', name: '杨侑', category: 3, symbolSize: 35, info: '恭帝，隋朝第三位皇帝。' },
+            { id: '杨勇', name: '杨勇', category: 3, symbolSize: 45, info: '杨坚长子，初为太子。' },
+            { id: '杨俊', name: '杨俊', category: 3, symbolSize: 30, info: '杨坚三子，秦王。' },
+            { id: '杨秀', name: '杨秀', category: 3, symbolSize: 30, info: '杨坚四子，蜀王。' },
+            { id: '杨谅', name: '杨谅', category: 3, symbolSize: 30, info: '杨坚五子，汉王。' },
+
+            { id: '崔宏', name: '崔宏', category: 4, symbolSize: 35, info: '清河崔氏，北魏开国功臣。' },
+            { id: '崔浩', name: '崔浩', category: 4, symbolSize: 45, info: '崔宏子，北魏杰出政治家。' },
+            { id: '崔逞', name: '崔逞', category: 4, symbolSize: 30, info: '清河崔氏，北魏大臣。' },
+            { id: '崔休', name: '崔休', category: 4, symbolSize: 30, info: '清河崔氏，北魏大臣。' },
+            { id: '崔鉴', name: '崔鉴', category: 4, symbolSize: 25, info: '博陵崔氏，北魏大臣。' },
+            { id: '崔辩', name: '崔辩', category: 4, symbolSize: 25, info: '博陵崔氏，北魏大臣。' },
+            { id: '崔挺', name: '崔挺', category: 4, symbolSize: 25, info: '博陵崔氏，北魏大臣。' },
+            { id: '崔孝芬', name: '崔孝芬', category: 4, symbolSize: 20, info: '崔挺子，北魏大臣。' },
+            { id: '崔昂', name: '崔昂', category: 4, symbolSize: 20, info: '崔挺从叔，北齐大臣。' },
+            { id: '崔季舒', name: '崔季舒', category: 4, symbolSize: 20, info: '崔挺从子，北齐大臣。' },
+            { id: '崔暹', name: '崔暹', category: 4, symbolSize: 20, info: '崔挺族孙，北齐大臣。' },
+            { id: '崔光', name: '崔光', category: 4, symbolSize: 30, info: '清河崔氏，北魏大臣。' },
+            { id: '崔亮', name: '崔亮', category: 4, symbolSize: 30, info: '清河崔氏，北魏大臣。' },
+
+            { id: '卢玄', name: '卢玄', category: 5, symbolSize: 30, info: '范阳卢氏，北魏大臣。' },
+            { id: '卢思道', name: '卢思道', category: 5, symbolSize: 25, info: '卢玄玄孙，隋代诗人。' },
+            { id: '卢柔', name: '卢柔', category: 5, symbolSize: 25, info: '范阳卢氏，西魏大臣。' },
+            { id: '卢观', name: '卢观', category: 5, symbolSize: 25, info: '范阳卢氏，北魏大臣。' },
+            { id: '卢同', name: '卢同', category: 5, symbolSize: 25, info: '范阳卢氏，北魏大臣。' },
+            { id: '卢景裕', name: '卢景裕', category: 5, symbolSize: 20, info: '卢同兄子，学者。' },
+            { id: '卢辩', name: '卢辩', category: 5, symbolSize: 20, info: '卢景裕弟，西魏大臣。' },
+
+            { id: '李灵', name: '李灵', category: 6, symbolSize: 30, info: '赵郡李氏，北魏大臣。' },
+            { id: '李元忠', name: '李元忠', category: 6, symbolSize: 25, info: '李灵曾孙，东魏大臣。' },
+            { id: '李顺', name: '李顺', category: 6, symbolSize: 30, info: '赵郡李氏，北魏大臣。' },
+            { id: '李孝伯', name: '李孝伯', category: 6, symbolSize: 30, info: '赵郡李氏，北魏大臣。' },
+            { id: '李弼', name: '李弼', category: 6, symbolSize: 35, info: '辽东李氏，北周八柱国之一。' },
+            { id: '李密', name: '李密', category: 6, symbolSize: 25, info: '李弼曾孙，瓦岗军领袖。' },
+            { id: '李贤', name: '李贤', category: 6, symbolSize: 35, info: '陇西李氏，北周大臣。' },
+            { id: '李远', name: '李远', category: 6, symbolSize: 25, info: '李贤弟，北周大臣。' },
+            { id: '李穆', name: '李穆', category: 6, symbolSize: 30, info: '李贤弟，北周、隋大臣。' },
+            { id: '李崇2', name: '李崇', category: 12, symbolSize: 30, info: '顿丘李氏，北魏大臣。' },
+            { id: '李彪', name: '李彪', category: 12, symbolSize: 25, info: '顿丘李氏，北魏大臣。' },
+
+            { id: '高允', name: '高允', category: 12, symbolSize: 35, info: '渤海高氏，北魏大臣。' },
+            { id: '高祐', name: '高祐', category: 12, symbolSize: 25, info: '高允从祖弟，北魏大臣。' },
+            { id: '高乾', name: '高乾', category: 12, symbolSize: 30, info: '渤海高氏，东魏大臣。' },
+            { id: '高昂', name: '高昂', category: 12, symbolSize: 30, info: '高乾弟，东魏大将。' },
+
+            { id: '杨播', name: '杨播', category: 12, symbolSize: 30, info: '弘农杨氏，北魏大臣。' },
+            { id: '杨椿', name: '杨椿', category: 12, symbolSize: 30, info: '杨播弟，北魏大臣。' },
+            { id: '杨津', name: '杨津', category: 12, symbolSize: 30, info: '杨椿弟，北魏大臣。' },
+            { id: '杨愔', name: '杨愔', category: 13, symbolSize: 30, info: '杨津子，北齐大臣。' },
+            { id: '杨素', name: '杨素', category: 15, symbolSize: 40, info: '弘农杨氏，隋大臣。' },
+            { id: '杨玄感', name: '杨玄感', category: 15, symbolSize: 30, info: '杨素子，反隋。' },
+            { id: '杨约', name: '杨约', category: 15, symbolSize: 20, info: '杨素弟，隋大臣。' },
+
+            { id: '长孙嵩', name: '长孙嵩', category: 12, symbolSize: 30, info: '北魏开国功臣。' },
+            { id: '长孙俭', name: '长孙俭', category: 12, symbolSize: 20, info: '长孙嵩五世孙，北周大臣。' },
+            { id: '长孙道生', name: '长孙道生', category: 12, symbolSize: 25, info: '长孙嵩从子，北魏大臣。' },
+            { id: '长孙炽', name: '长孙炽', category: 12, symbolSize: 20, info: '长孙道生曾孙，隋大臣。' },
+            { id: '长孙晟', name: '长孙晟', category: 12, symbolSize: 20, info: '长孙炽弟，隋大臣。' },
+            { id: '长孙肥', name: '长孙肥', category: 12, symbolSize: 25, info: '北魏开国功臣。' },
+
+            { id: '于栗磾', name: '于栗磾', category: 12, symbolSize: 30, info: '北魏大将。' },
+            { id: '于谨', name: '于谨', category: 14, symbolSize: 35, info: '于栗磾六世孙，北周八柱国之一。' },
+            { id: '于寔', name: '于寔', category: 14, symbolSize: 20, info: '于谨子，北周大臣。' },
+            { id: '于翼', name: '于翼', category: 14, symbolSize: 20, info: '于寔弟，北周大臣。' },
+
+            { id: '王宪', name: '王宪', category: 12, symbolSize: 25, info: '太原王氏，北魏大臣。' },
+            { id: '王昕', name: '王昕', category: 12, symbolSize: 20, info: '王宪曾孙，北齐大臣。' },
+            { id: '王慧龙', name: '王慧龙', category: 12, symbolSize: 30, info: '太原王氏，北魏大臣。' },
+            { id: '王肃', name: '王肃', category: 12, symbolSize: 30, info: '琅邪王氏，北魏大臣。' },
+            { id: '王盟', name: '王盟', category: 14, symbolSize: 25, info: '琅邪王氏，西魏大臣。' },
+            { id: '王罴', name: '王罴', category: 14, symbolSize: 30, info: '西魏大将。' },
+            { id: '王思政', name: '王思政', category: 14, symbolSize: 30, info: '西魏大将。' },
+            { id: '王雄', name: '王雄', category: 14, symbolSize: 25, info: '北周八柱国之一。' },
+            { id: '王轨', name: '王轨', category: 14, symbolSize: 25, info: '北周大臣。' },
+
+            { id: '封懿', name: '封懿', category: 12, symbolSize: 25, info: '渤海封氏，北魏大臣。' },
+            { id: '封回', name: '封回', category: 12, symbolSize: 20, info: '封懿族曾孙，北魏大臣。' },
+            { id: '封隆之', name: '封隆之', category: 12, symbolSize: 20, info: '封回子，东魏大臣。' },
+
+            { id: '郑羲', name: '郑羲', category: 12, symbolSize: 25, info: '荥阳郑氏，北魏大臣。' },
+            { id: '郑述祖', name: '郑述祖', category: 12, symbolSize: 20, info: '郑羲孙，北齐大臣。' },
+            { id: '郑译', name: '郑译', category: 14, symbolSize: 20, info: '北周、隋大臣。' },
+
+            { id: '薛辩', name: '薛辩', category: 12, symbolSize: 25, info: '河东薛氏，北魏大臣。' },
+            { id: '薛端', name: '薛端', category: 14, symbolSize: 20, info: '薛辩五世孙，北周大臣。' },
+            { id: '薛道衡', name: '薛道衡', category: 20, symbolSize: 25, info: '隋代诗人。' },
+            { id: '薛安都', name: '薛安都', category: 12, symbolSize: 25, info: '北魏大将。' },
+
+            { id: '裴骏', name: '裴骏', category: 12, symbolSize: 25, info: '河东裴氏，北魏大臣。' },
+            { id: '裴延俊', name: '裴延俊', category: 12, symbolSize: 20, info: '河东裴氏，北魏大臣。' },
+            { id: '裴佗', name: '裴佗', category: 12, symbolSize: 20, info: '河东裴氏，北魏大臣。' },
+            { id: '裴让之', name: '裴让之', category: 12, symbolSize: 20, info: '裴佗子，北齐大臣。' },
+            { id: '裴矩', name: '裴矩', category: 15, symbolSize: 25, info: '裴佗孙，隋、唐大臣。' },
+            { id: '裴侠', name: '裴侠', category: 14, symbolSize: 20, info: '北周大臣，以清苦著名。' },
+            { id: '裴叔业', name: '裴叔业', category: 12, symbolSize: 25, info: '北魏、南齐大臣。' },
+
+            { id: '房法寿', name: '房法寿', category: 12, symbolSize: 25, info: '清河房氏，北魏大臣。' },
+            { id: '房彦谦', name: '房彦谦', category: 15, symbolSize: 20, info: '房法寿玄孙，隋大臣。' },
+
+            { id: '刘库仁', name: '刘库仁', category: 12, symbolSize: 25, info: '匈奴独孤部，北魏大臣。' },
+            { id: '刘罗辰', name: '刘罗辰', category: 12, symbolSize: 20, info: '刘库仁弟子。' },
+            { id: '刘昶', name: '刘昶', category: 12, symbolSize: 30, info: '宋文帝子，投奔北魏。' },
+            { id: '刘芳', name: '刘芳', category: 12, symbolSize: 25, info: '彭城刘氏，北魏学者。' },
+
+            { id: '卫操', name: '卫操', category: 12, symbolSize: 20, info: '北魏开国功臣。' },
+            { id: '莫含', name: '莫含', category: 12, symbolSize: 20, info: '北魏开国功臣。' },
+            { id: '尉古真', name: '尉古真', category: 12, symbolSize: 20, info: '北魏开国功臣。' },
+            { id: '穆崇', name: '穆崇', category: 12, symbolSize: 25, info: '北魏开国功臣。' },
+            { id: '奚斤', name: '奚斤', category: 12, symbolSize: 25, info: '北魏开国功臣。' },
+            { id: '叔孙建', name: '叔孙建', category: 12, symbolSize: 25, info: '北魏开国功臣。' },
+            { id: '安同', name: '安同', category: 12, symbolSize: 20, info: '北魏开国功臣。' },
+            { id: '王建', name: '王建', category: 12, symbolSize: 20, info: '北魏开国功臣。' },
+            { id: '罗结', name: '罗结', category: 12, symbolSize: 20, info: '北魏大臣。' },
+            { id: '楼伏连', name: '楼伏连', category: 12, symbolSize: 20, info: '北魏开国功臣。' },
+            { id: '闾大肥', name: '闾大肥', category: 12, symbolSize: 20, info: '柔然人，北魏大臣。' },
+
+            { id: '燕凤', name: '燕凤', category: 12, symbolSize: 20, info: '北魏开国功臣。' },
+            { id: '许谦', name: '许谦', category: 12, symbolSize: 20, info: '北魏开国功臣。' },
+            { id: '张衮', name: '张衮', category: 12, symbolSize: 25, info: '北魏开国功臣。' },
+            { id: '邓彦海', name: '邓彦海', category: 12, symbolSize: 20, info: '北魏开国功臣。' },
+
+            { id: '古弼', name: '古弼', category: 12, symbolSize: 25, info: '北魏大臣。' },
+            { id: '张黎', name: '张黎', category: 12, symbolSize: 20, info: '北魏大臣。' },
+            { id: '刘洁', name: '刘洁', category: 12, symbolSize: 20, info: '北魏大臣。' },
+            { id: '丘堆', name: '丘堆', category: 12, symbolSize: 20, info: '北魏大臣。' },
+            { id: '娥清', name: '娥清', category: 12, symbolSize: 20, info: '北魏大将。' },
+            { id: '周几', name: '周几', category: 12, symbolSize: 20, info: '北魏大将。' },
+            { id: '豆代田', name: '豆代田', category: 12, symbolSize: 20, info: '北魏大将。' },
+            { id: '王洛儿', name: '王洛儿', category: 12, symbolSize: 20, info: '北魏大臣。' },
+            { id: '卢鲁元', name: '卢鲁元', category: 12, symbolSize: 20, info: '北魏大臣。' },
+            { id: '尉元', name: '尉元', category: 12, symbolSize: 25, info: '北魏大臣。' },
+            { id: '慕容白曜', name: '慕容白曜', category: 12, symbolSize: 25, info: '北魏大将。' },
+            { id: '苟颓', name: '苟颓', category: 12, symbolSize: 20, info: '北魏大臣。' },
+            { id: '宇文福', name: '宇文福', category: 12, symbolSize: 20, info: '北魏大臣。' },
+
+            { id: '宋隐', name: '宋隐', category: 12, symbolSize: 20, info: '北魏大臣。' },
+            { id: '宋弁', name: '宋弁', category: 12, symbolSize: 20, info: '宋隐从子，北魏大臣。' },
+            { id: '许彦', name: '许彦', category: 12, symbolSize: 20, info: '北魏大臣。' },
+            { id: '刁雍', name: '刁雍', category: 12, symbolSize: 25, info: '北魏大臣。' },
+            { id: '辛绍先', name: '辛绍先', category: 12, symbolSize: 20, info: '北魏大臣。' },
+            { id: '韦阆', name: '韦阆', category: 12, symbolSize: 20, info: '京兆韦氏，北魏大臣。' },
+            { id: '杜铨', name: '杜铨', category: 12, symbolSize: 20, info: '京兆杜氏，北魏大臣。' },
+
+            { id: '屈遵', name: '屈遵', category: 12, symbolSize: 20, info: '北魏开国功臣。' },
+            { id: '张蒲', name: '张蒲', category: 12, symbolSize: 20, info: '北魏大臣。' },
+            { id: '谷浑', name: '谷浑', category: 12, symbolSize: 20, info: '北魏大臣。' },
+            { id: '公孙表', name: '公孙表', category: 12, symbolSize: 20, info: '北魏大臣。' },
+            { id: '张济', name: '张济', category: 12, symbolSize: 20, info: '北魏大臣。' },
+            { id: '李先', name: '李先', category: 12, symbolSize: 20, info: '北魏大臣。' },
+            { id: '贾彝', name: '贾彝', category: 12, symbolSize: 20, info: '北魏开国功臣。' },
+            { id: '窦瑾', name: '窦瑾', category: 12, symbolSize: 20, info: '北魏大臣。' },
+            { id: '韩延之', name: '韩延之', category: 12, symbolSize: 20, info: '北魏大臣。' },
+            { id: '毛修之', name: '毛修之', category: 12, symbolSize: 20, info: '北魏大臣。' },
+            { id: '唐和', name: '唐和', category: 12, symbolSize: 20, info: '北魏大臣。' },
+            { id: '寇赞', name: '寇赞', category: 12, symbolSize: 20, info: '北魏大臣。' },
+            { id: '郦范', name: '郦范', category: 12, symbolSize: 20, info: '北魏大臣。' },
+            { id: '郦道元', name: '郦道元', category: 20, symbolSize: 25, info: '郦范子，地理学家，著《水经注》。' },
+            { id: '尧暄', name: '尧暄', category: 12, symbolSize: 20, info: '北魏大臣。' },
+            { id: '柳崇', name: '柳崇', category: 12, symbolSize: 20, info: '河东柳氏，北魏大臣。' },
+
+            { id: '陆俟', name: '陆俟', category: 12, symbolSize: 25, info: '北魏大臣。' },
+            { id: '源贺', name: '源贺', category: 12, symbolSize: 25, info: '南凉国王子，投奔北魏。' },
+            { id: '刘尼', name: '刘尼', category: 12, symbolSize: 20, info: '北魏大臣。' },
+
+            { id: '司马休之', name: '司马休之', category: 12, symbolSize: 25, info: '东晋宗室，投奔北魏。' },
+            { id: '司马楚之', name: '司马楚之', category: 12, symbolSize: 25, info: '东晋宗室，投奔北魏。' },
+            { id: '萧宝夤', name: '萧宝夤', category: 12, symbolSize: 25, info: '南齐宗室，投奔北魏。' },
+            { id: '萧赞', name: '萧赞', category: 12, symbolSize: 20, info: '萧宝夤兄子，南齐宗室。' },
+            { id: '萧正表', name: '萧正表', category: 12, symbolSize: 20, info: '南梁宗室，投奔北魏。' },
+            { id: '萧祗', name: '萧祗', category: 12, symbolSize: 20, info: '南梁宗室，投奔东魏。' },
+            { id: '萧退', name: '萧退', category: 12, symbolSize: 20, info: '南梁宗室，投奔东魏。' },
+            { id: '萧泰', name: '萧泰', category: 12, symbolSize: 20, info: '南梁宗室，投奔西魏。' },
+            { id: '萧捴', name: '萧捴', category: 12, symbolSize: 20, info: '南梁宗室，投奔西魏。' },
+            { id: '萧圆肃', name: '萧圆肃', category: 12, symbolSize: 20, info: '南梁宗室，投奔西魏。' },
+            { id: '萧大圜', name: '萧大圜', category: 12, symbolSize: 20, info: '南梁宗室，投奔西魏。' },
+
+            { id: '孙腾', name: '孙腾', category: 13, symbolSize: 25, info: '北齐开国功臣。' },
+            { id: '高隆之', name: '高隆之', category: 13, symbolSize: 25, info: '北齐开国功臣。' },
+            { id: '司马子如', name: '司马子如', category: 13, symbolSize: 25, info: '北齐开国功臣。' },
+            { id: '窦泰', name: '窦泰', category: 13, symbolSize: 20, info: '北齐大将。' },
+            { id: '尉景', name: '尉景', category: 13, symbolSize: 20, info: '北齐大臣，高欢姊夫。' },
+            { id: '娄昭', name: '娄昭', category: 13, symbolSize: 20, info: '北齐大臣，娄太后弟。' },
+            { id: '娄睿', name: '娄睿', category: 13, symbolSize: 20, info: '娄昭兄子，北齐大臣。' },
+            { id: '厍狄干', name: '厍狄干', category: 13, symbolSize: 20, info: '北齐大臣。' },
+            { id: '韩轨', name: '韩轨', category: 13, symbolSize: 20, info: '北齐大臣。' },
+            { id: '段荣', name: '段荣', category: 13, symbolSize: 20, info: '北齐大臣。' },
+            { id: '段孝言', name: '段孝言', category: 13, symbolSize: 20, info: '段荣子，北齐大臣。' },
+            { id: '斛律金', name: '斛律金', category: 17, symbolSize: 35, info: '北齐大将，敕勒族。' },
+            { id: '斛律光', name: '斛律光', category: 17, symbolSize: 30, info: '斛律金子，北齐名将。' },
+            { id: '斛律羡', name: '斛律羡', category: 17, symbolSize: 25, info: '斛律金次子，北齐大臣。' },
+            { id: '斛律羌举', name: '斛律羌举', category: 17, symbolSize: 20, info: '东魏大将。' },
+            { id: '斛律孝卿', name: '斛律孝卿', category: 17, symbolSize: 20, info: '斛律羌举子，北齐大臣。' },
+
+            { id: '孙搴', name: '孙搴', category: 13, symbolSize: 20, info: '北齐大臣。' },
+            { id: '陈元康', name: '陈元康', category: 13, symbolSize: 20, info: '北齐大臣。' },
+            { id: '杜弼', name: '杜弼', category: 13, symbolSize: 20, info: '北齐大臣。' },
+            { id: '房谟', name: '房谟', category: 13, symbolSize: 20, info: '北齐大臣。' },
+            { id: '张纂', name: '张纂', category: 13, symbolSize: 20, info: '北齐大臣。' },
+            { id: '张亮', name: '张亮', category: 13, symbolSize: 20, info: '北齐大臣。' },
+            { id: '赵起', name: '赵起', category: 13, symbolSize: 20, info: '北齐大臣。' },
+            { id: '徐远', name: '徐远', category: 13, symbolSize: 20, info: '北齐大臣。' },
+            { id: '张曜', name: '张曜', category: 13, symbolSize: 20, info: '北齐大臣。' },
+            { id: '王峻', name: '王峻', category: 13, symbolSize: 20, info: '北齐大臣。' },
+            { id: '王纮', name: '王纮', category: 13, symbolSize: 20, info: '北齐大臣。' },
+            { id: '敬显俊', name: '敬显俊', category: 13, symbolSize: 20, info: '北齐大臣。' },
+            { id: '平鉴', name: '平鉴', category: 13, symbolSize: 20, info: '北齐大臣。' },
+            { id: '唐邕', name: '唐邕', category: 13, symbolSize: 20, info: '北齐大臣。' },
+            { id: '白建', name: '白建', category: 13, symbolSize: 20, info: '北齐大臣。' },
+            { id: '元文遥', name: '元文遥', category: 13, symbolSize: 20, info: '北齐大臣。' },
+            { id: '赵彦深', name: '赵彦深', category: 13, symbolSize: 20, info: '北齐大臣。' },
+            { id: '赫连子悦', name: '赫连子悦', category: 13, symbolSize: 20, info: '北齐大臣。' },
+            { id: '冯子琮', name: '冯子琮', category: 13, symbolSize: 20, info: '北齐大臣。' },
+            { id: '冯慈明', name: '冯慈明', category: 13, symbolSize: 20, info: '冯子琮子，隋大臣。' },
+
+            { id: '魏收', name: '魏收', category: 20, symbolSize: 25, info: '北齐史学家，著《魏书》。' },
+            { id: '魏长贤', name: '魏长贤', category: 20, symbolSize: 20, info: '魏收族弟。' },
+            { id: '魏季景', name: '魏季景', category: 20, symbolSize: 20, info: '魏收族兄。' },
+            { id: '魏澹', name: '魏澹', category: 20, symbolSize: 20, info: '魏季景子，隋史学家。' },
+            { id: '魏兰根', name: '魏兰根', category: 13, symbolSize: 20, info: '北齐大臣。' },
+
+            { id: '周惠达', name: '周惠达', category: 14, symbolSize: 25, info: '西魏、北周大臣。' },
+            { id: '苏绰', name: '苏绰', category: 14, symbolSize: 30, info: '西魏大臣，制定六条诏书。' },
+            { id: '苏威', name: '苏威', category: 15, symbolSize: 25, info: '苏绰子，隋大臣。' },
+            { id: '苏亮', name: '苏亮', category: 14, symbolSize: 20, info: '苏绰从兄，西魏大臣。' },
+
+            { id: '韦孝宽', name: '韦孝宽', category: 14, symbolSize: 35, info: '西魏、北周名将。' },
+            { id: '韦夐', name: '韦夐', category: 23, symbolSize: 20, info: '韦孝宽兄，北周隐士。' },
+            { id: '韦世康', name: '韦世康', category: 15, symbolSize: 20, info: '韦夐子，隋大臣。' },
+            { id: '韦瑱', name: '韦瑱', category: 14, symbolSize: 20, info: '西魏、北周大臣。' },
+            { id: '韦师', name: '韦师', category: 15, symbolSize: 20, info: '韦瑱子，隋大臣。' },
+            { id: '柳虬', name: '柳虬', category: 14, symbolSize: 20, info: '西魏大臣，河东柳氏。' },
+            { id: '柳桧', name: '柳桧', category: 14, symbolSize: 20, info: '柳虬弟，西魏大臣。' },
+            { id: '柳庆', name: '柳庆', category: 14, symbolSize: 20, info: '柳虬弟，西魏、北周大臣。' },
+            { id: '柳机', name: '柳机', category: 15, symbolSize: 20, info: '柳庆子，隋大臣。' },
+            { id: '柳述', name: '柳述', category: 15, symbolSize: 20, info: '柳机子，隋大臣。' },
+
+            { id: '达奚武', name: '达奚武', category: 14, symbolSize: 25, info: '西魏、北周大将，八柱国之一。' },
+            { id: '若干惠', name: '若干惠', category: 14, symbolSize: 20, info: '西魏大将。' },
+            { id: '怡峰', name: '怡峰', category: 14, symbolSize: 20, info: '西魏大将。' },
+            { id: '刘亮', name: '刘亮', category: 14, symbolSize: 20, info: '西魏大将。' },
+            { id: '王德', name: '王德', category: 14, symbolSize: 20, info: '西魏大将。' },
+            { id: '赫连达', name: '赫连达', category: 14, symbolSize: 20, info: '西魏、北周大将。' },
+            { id: '韩果', name: '韩果', category: 14, symbolSize: 20, info: '西魏、北周大将。' },
+            { id: '蔡祐', name: '蔡祐', category: 14, symbolSize: 20, info: '西魏、北周大将。' },
+            { id: '常善', name: '常善', category: 14, symbolSize: 20, info: '西魏、北周大将。' },
+            { id: '辛威', name: '辛威', category: 14, symbolSize: 20, info: '西魏、北周大将。' },
+            { id: '厍狄昌', name: '厍狄昌', category: 14, symbolSize: 20, info: '西魏、北周大将。' },
+            { id: '梁椿', name: '梁椿', category: 14, symbolSize: 20, info: '西魏、北周大将。' },
+            { id: '梁台', name: '梁台', category: 14, symbolSize: 20, info: '西魏、北周大将。' },
+            { id: '田弘', name: '田弘', category: 14, symbolSize: 20, info: '西魏、北周大将。' },
+
+            { id: '寇洛', name: '寇洛', category: 14, symbolSize: 20, info: '西魏大将。' },
+            { id: '赵贵', name: '赵贵', category: 14, symbolSize: 25, info: '西魏大将，八柱国之一。' },
+            { id: '赵善', name: '赵善', category: 14, symbolSize: 20, info: '赵贵从祖兄，西魏大臣。' },
+            { id: '梁御', name: '梁御', category: 14, symbolSize: 20, info: '西魏大臣。' },
+            { id: '梁睿', name: '梁睿', category: 15, symbolSize: 20, info: '梁御子，隋大臣。' },
+
+            { id: '宇文贵', name: '宇文贵', category: 14, symbolSize: 25, info: '西魏、北周大臣。' },
+            { id: '宇文忻', name: '宇文忻', category: 15, symbolSize: 20, info: '宇文贵子，隋大将。' },
+            { id: '宇文恺', name: '宇文恺', category: 15, symbolSize: 20, info: '宇文贵子，隋建筑家。' },
+            { id: '侯莫陈崇', name: '侯莫陈崇', category: 14, symbolSize: 25, info: '西魏、北周大将，八柱国之一。' },
+            { id: '侯莫陈颖', name: '侯莫陈颖', category: 14, symbolSize: 20, info: '侯莫陈崇子，北周、隋大臣。' },
+            { id: '侯莫陈顺', name: '侯莫陈顺', category: 14, symbolSize: 20, info: '侯莫陈崇兄，西魏大臣。' },
+
+            { id: '王罴', name: '王罴', category: 14, symbolSize: 25, info: '西魏大将。' },
+            { id: '王长述', name: '王长述', category: 15, symbolSize: 20, info: '王罴孙，隋大臣。' },
+            { id: '王思政', name: '王思政', category: 14, symbolSize: 25, info: '西魏大将。' },
+            { id: '尉迟迥', name: '尉迟迥', category: 19, symbolSize: 30, info: '西魏、北周大将，宇文泰甥。' },
+            { id: '尉迟纲', name: '尉迟纲', category: 19, symbolSize: 25, info: '尉迟迥弟，北周大臣。' },
+            { id: '尉迟运', name: '尉迟运', category: 19, symbolSize: 20, info: '尉迟纲子，北周大臣。' },
+            { id: '王轨', name: '王轨', category: 14, symbolSize: 20, info: '北周大臣。' },
+            { id: '乐运', name: '乐运', category: 22, symbolSize: 20, info: '北周、隋大臣，以直谏著名。' },
+
+            { id: '王盟', name: '王盟', category: 14, symbolSize: 20, info: '西魏大臣。' },
+            { id: '王劢', name: '王劢', category: 14, symbolSize: 20, info: '王盟子，西魏大臣。' },
+            { id: '王谊', name: '王谊', category: 15, symbolSize: 20, info: '王盟从孙，隋大臣。' },
+            { id: '独孤信', name: '独孤信', category: 18, symbolSize: 35, info: '西魏、北周大将，八柱国之一。' },
+            { id: '独孤罗', name: '独孤罗', category: 18, symbolSize: 20, info: '独孤信子，隋大臣。' },
+            { id: '窦炽', name: '窦炽', category: 14, symbolSize: 25, info: '西魏、北周大臣。' },
+            { id: '窦荣定', name: '窦荣定', category: 15, symbolSize: 20, info: '窦炽兄子，隋大臣。' },
+            { id: '窦毅', name: '窦毅', category: 14, symbolSize: 20, info: '窦炽兄子，北周大臣。' },
+            { id: '贺兰祥', name: '贺兰祥', category: 14, symbolSize: 20, info: '西魏、北周大将，宇文泰甥。' },
+            { id: '阎庆', name: '阎庆', category: 14, symbolSize: 20, info: '北周、隋大臣。' },
+            { id: '阎毗', name: '阎毗', category: 15, symbolSize: 20, info: '阎庆子，隋大臣。' },
+            { id: '史宁', name: '史宁', category: 14, symbolSize: 20, info: '西魏、北周大将。' },
+            { id: '史雄', name: '史雄', category: 14, symbolSize: 20, info: '史宁子，北周大臣。' },
+            { id: '史祥', name: '史祥', category: 15, symbolSize: 20, info: '史宁子，隋大臣。' },
+            { id: '权景宣', name: '权景宣', category: 14, symbolSize: 20, info: '西魏、北周大将。' },
+
+            { id: '高颎', name: '高颎', category: 15, symbolSize: 35, info: '隋开国功臣，渤海高氏。' },
+            { id: '牛弘', name: '牛弘', category: 15, symbolSize: 25, info: '隋大臣，学者。' },
+            { id: '李德林', name: '李德林', category: 15, symbolSize: 25, info: '隋大臣，学者。' },
+
+            { id: '梁士彦', name: '梁士彦', category: 15, symbolSize: 20, info: '隋大将。' },
+            { id: '元谐', name: '元谐', category: 15, symbolSize: 20, info: '隋大臣。' },
+            { id: '虞庆则', name: '虞庆则', category: 15, symbolSize: 20, info: '隋大臣。' },
+            { id: '元胄', name: '元胄', category: 15, symbolSize: 20, info: '隋大臣。' },
+            { id: '达奚长儒', name: '达奚长儒', category: 15, symbolSize: 20, info: '隋大将。' },
+            { id: '贺娄子干', name: '贺娄子干', category: 15, symbolSize: 20, info: '隋大将。' },
+            { id: '史万岁', name: '史万岁', category: 15, symbolSize: 20, info: '隋大将。' },
+            { id: '刘方', name: '刘方', category: 15, symbolSize: 20, info: '隋大将。' },
+            { id: '阴寿', name: '阴寿', category: 15, symbolSize: 20, info: '隋大臣。' },
+            { id: '阴世师', name: '阴世师', category: 15, symbolSize: 20, info: '阴寿子，隋大臣。' },
+            { id: '杨义臣', name: '杨义臣', category: 15, symbolSize: 20, info: '隋大将。' },
+
+            { id: '刘昉', name: '刘昉', category: 15, symbolSize: 20, info: '隋大臣。' },
+            { id: '柳裘', name: '柳裘', category: 15, symbolSize: 20, info: '隋大臣。' },
+            { id: '皇甫绩', name: '皇甫绩', category: 15, symbolSize: 20, info: '隋大臣。' },
+            { id: '郭衍', name: '郭衍', category: 15, symbolSize: 20, info: '隋大臣。' },
+            { id: '张衡', name: '张衡', category: 15, symbolSize: 20, info: '隋大臣。' },
+            { id: '杨汪', name: '杨汪', category: 15, symbolSize: 20, info: '隋大臣。' },
+            { id: '裴蕴', name: '裴蕴', category: 15, symbolSize: 20, info: '隋大臣。' },
+            { id: '袁充', name: '袁充', category: 15, symbolSize: 20, info: '隋大臣。' },
+
+            { id: '赵煚', name: '赵煚', category: 15, symbolSize: 20, info: '隋大臣。' },
+            { id: '王韶', name: '王韶', category: 15, symbolSize: 20, info: '隋大臣。' },
+            { id: '元岩', name: '元岩', category: 15, symbolSize: 20, info: '隋大臣。' },
+            { id: '宇文弼', name: '宇文弼', category: 15, symbolSize: 20, info: '隋大臣。' },
+            { id: '郭荣', name: '郭荣', category: 15, symbolSize: 20, info: '隋大臣。' },
+            { id: '庞晃', name: '庞晃', category: 15, symbolSize: 20, info: '隋大臣。' },
+            { id: '李安', name: '李安', category: 15, symbolSize: 20, info: '隋大臣。' },
+            { id: '杨尚希', name: '杨尚希', category: 15, symbolSize: 20, info: '隋大臣。' },
+            { id: '苏孝慈', name: '苏孝慈', category: 15, symbolSize: 20, info: '隋大臣。' },
+
+            { id: '段文振', name: '段文振', category: 15, symbolSize: 20, info: '隋大将。' },
+            { id: '来护儿', name: '来护儿', category: 15, symbolSize: 20, info: '隋大将。' },
+            { id: '樊子盖', name: '樊子盖', category: 15, symbolSize: 20, info: '隋大臣。' },
+            { id: '周法尚', name: '周法尚', category: 15, symbolSize: 20, info: '隋大将。' },
+            { id: '卫玄', name: '卫玄', category: 15, symbolSize: 20, info: '隋大臣。' },
+            { id: '李景', name: '李景', category: 15, symbolSize: 20, info: '隋大将。' },
+            { id: '薛世雄', name: '薛世雄', category: 15, symbolSize: 20, info: '隋大将。' },
+
+            { id: '宇文述', name: '宇文述', category: 15, symbolSize: 25, info: '隋大臣。' },
+            { id: '宇文化及', name: '宇文化及', category: 15, symbolSize: 20, info: '宇文述子，隋末叛乱者。' },
+            { id: '云定兴', name: '云定兴', category: 15, symbolSize: 20, info: '隋大臣。' },
+            { id: '司马德戡', name: '司马德戡', category: 15, symbolSize: 20, info: '隋将领，参与江都之变。' },
+            { id: '裴虔通', name: '裴虔通', category: 15, symbolSize: 20, info: '隋将领，参与江都之变。' },
+            { id: '王世充', name: '王世充', category: 26, symbolSize: 25, info: '隋末割据者，建立郑国。' },
+            { id: '段达', name: '段达', category: 15, symbolSize: 20, info: '隋大臣。' },
+
+            { id: '尔朱荣', name: '尔朱荣', category: 16, symbolSize: 35, info: '北魏权臣，契胡族。' },
+            { id: '尔朱文畅', name: '尔朱文畅', category: 16, symbolSize: 20, info: '尔朱荣子，北魏大臣。' },
+            { id: '尔朱文略', name: '尔朱文略', category: 16, symbolSize: 20, info: '尔朱荣子，北齐大臣。' },
+            { id: '尔朱兆', name: '尔朱兆', category: 16, symbolSize: 30, info: '尔朱荣从子，北魏大将。' },
+            { id: '尔朱彦伯', name: '尔朱彦伯', category: 16, symbolSize: 20, info: '尔朱荣从弟，北魏大臣。' },
+            { id: '尔朱敞', name: '尔朱敞', category: 16, symbolSize: 20, info: '尔朱彦伯子，北齐大臣。' },
+            { id: '尔朱仲远', name: '尔朱仲远', category: 16, symbolSize: 20, info: '尔朱彦伯弟，北魏大臣。' },
+            { id: '尔朱世隆', name: '尔朱世隆', category: 16, symbolSize: 20, info: '尔朱荣从弟，北魏大臣。' },
+            { id: '尔朱度律', name: '尔朱度律', category: 16, symbolSize: 20, info: '尔朱荣从父弟，北魏大臣。' },
+            { id: '尔朱天光', name: '尔朱天光', category: 16, symbolSize: 20, info: '尔朱荣从祖兄子，北魏大将。' },
+
+            { id: '贺拔允', name: '贺拔允', category: 13, symbolSize: 20, info: '北魏、东魏大臣。' },
+            { id: '贺拔胜', name: '贺拔胜', category: 14, symbolSize: 25, info: '北魏、西魏大将。' },
+            { id: '贺拔岳', name: '贺拔岳', category: 12, symbolSize: 30, info: '北魏大将，宇文泰前上司。' },
+            { id: '侯莫陈悦', name: '侯莫陈悦', category: 12, symbolSize: 25, info: '北魏大将。' },
+
+            { id: '贺讷', name: '贺讷', category: 8, symbolSize: 20, info: '拓跋珪舅，外戚。' },
+            { id: '姚黄眉', name: '姚黄眉', category: 8, symbolSize: 20, info: '北魏外戚。' },
+            { id: '杜超', name: '杜超', category: 8, symbolSize: 20, info: '北魏外戚。' },
+            { id: '冯熙', name: '冯熙', category: 8, symbolSize: 20, info: '冯太后兄，北魏外戚。' },
+            { id: '李惠', name: '李惠', category: 8, symbolSize: 20, info: '北魏外戚。' },
+            { id: '高肇', name: '高肇', category: 8, symbolSize: 20, info: '元恪舅，北魏外戚。' },
+            { id: '胡国珍', name: '胡国珍', category: 8, symbolSize: 20, info: '胡太后父，北魏外戚。' },
+            { id: '胡长粲', name: '胡长粲', category: 8, symbolSize: 20, info: '胡国珍从曾孙，北齐外戚。' },
+            { id: '独孤楷', name: '独孤楷', category: 18, symbolSize: 20, info: '隋大臣，独孤氏。' },
+            { id: '独孤盛', name: '独孤盛', category: 18, symbolSize: 20, info: '独孤楷弟，隋大臣。' },
+
+            { id: '魏神元皇后窦氏', name: '窦氏', category: 7, symbolSize: 20, info: '拓跋力微皇后。' },
+            { id: '祁皇后', name: '祁氏', category: 7, symbolSize: 20, info: '拓跋猗迤皇后。' },
+            { id: '文成文明皇后冯氏', name: '冯氏', category: 7, symbolSize: 25, info: '拓跋濬皇后，冯太后。' },
+            { id: '宣武灵皇后胡氏', name: '胡氏', category: 7, symbolSize: 25, info: '元恪妃，胡太后。' },
+            { id: '齐武明皇后娄氏', name: '娄氏', category: 7, symbolSize: 25, info: '高欢皇后，娄太后。' },
+            { id: '文宣皇后李氏', name: '李氏', category: 7, symbolSize: 20, info: '高洋皇后，李祖娥。' },
+            { id: '武成皇后胡氏', name: '胡氏', category: 7, symbolSize: 20, info: '高湛皇后。' },
+            { id: '后主皇后斛律氏', name: '斛律氏', category: 7, symbolSize: 20, info: '高纬皇后，斛律光女。' },
+            { id: '冯淑妃', name: '冯小怜', category: 7, symbolSize: 20, info: '高纬淑妃。' },
+            { id: '明敬皇后独孤氏', name: '独孤氏', category: 7, symbolSize: 20, info: '宇文毓皇后，独孤信长女。' },
+            { id: '宣皇后杨氏', name: '杨丽华', category: 7, symbolSize: 20, info: '宇文赟皇后，杨坚长女。' },
+            { id: '文献皇后独孤氏', name: '独孤氏', category: 7, symbolSize: 25, info: '杨坚皇后，独孤信七女。' },
+            { id: '炀愍萧皇后', name: '萧氏', category: 7, symbolSize: 20, info: '杨广皇后。' },
+
+            { id: '温子升', name: '温子升', category: 20, symbolSize: 20, info: '北魏文学家。' },
+            { id: '荀济', name: '荀济', category: 20, symbolSize: 20, info: '北魏大臣。' },
+            { id: '祖鸿勋', name: '祖鸿勋', category: 20, symbolSize: 20, info: '北魏大臣。' },
+            { id: '樊逊', name: '樊逊', category: 20, symbolSize: 20, info: '北齐文学家。' },
+            { id: '王褒', name: '王褒', category: 20, symbolSize: 20, info: '西魏、北周文学家。' },
+            { id: '庾信', name: '庾信', category: 20, symbolSize: 25, info: '西魏、北周著名文学家。' },
+            { id: '颜之推', name: '颜之推', category: 20, symbolSize: 20, info: '北齐、隋文学家，著《颜氏家训》。' },
+            { id: '颜之仪', name: '颜之仪', category: 20, symbolSize: 20, info: '颜之推弟，北周、隋大臣。' },
+            { id: '虞世基', name: '虞世基', category: 20, symbolSize: 20, info: '陈、隋大臣、文学家。' },
+            { id: '许善心', name: '许善心', category: 20, symbolSize: 20, info: '陈、隋大臣、文学家。' },
+
+            { id: '梁越', name: '梁越', category: 20, symbolSize: 20, info: '北魏儒者。' },
+            { id: '刘献之', name: '刘献之', category: 20, symbolSize: 20, info: '北魏儒者。' },
+            { id: '孙惠蔚', name: '孙惠蔚', category: 20, symbolSize: 20, info: '北魏儒者。' },
+            { id: '徐遵明', name: '徐遵明', category: 20, symbolSize: 20, info: '北魏儒者。' },
+            { id: '李业兴', name: '李业兴', category: 20, symbolSize: 20, info: '北魏学者。' },
+            { id: '沈重', name: '沈重', category: 20, symbolSize: 20, info: '南朝梁、北周儒者。' },
+            { id: '熊安生', name: '熊安生', category: 20, symbolSize: 20, info: '北齐、北周儒者。' },
+            { id: '刘焯', name: '刘焯', category: 20, symbolSize: 20, info: '隋儒者、天文学家。' },
+            { id: '刘炫', name: '刘炫', category: 20, symbolSize: 20, info: '隋儒者。' },
+
+            { id: '于洛侯', name: '于洛侯', category: 22, symbolSize: 20, info: '北魏酷吏。' },
+            { id: '胡泥', name: '胡泥', category: 22, symbolSize: 20, info: '北魏酷吏。' },
+            { id: '李洪之', name: '李洪之', category: 22, symbolSize: 20, info: '北魏酷吏。' },
+            { id: '崔暹', name: '崔暹', category: 13, symbolSize: 20, info: '北齐大臣、酷吏。' },
+            { id: '田式', name: '田式', category: 22, symbolSize: 20, info: '隋酷吏。' },
+            { id: '燕荣', name: '燕荣', category: 22, symbolSize: 20, info: '隋酷吏。' },
+            { id: '元弘嗣', name: '元弘嗣', category: 22, symbolSize: 20, info: '隋酷吏。' },
+
+            { id: '眭夸', name: '眭夸', category: 23, symbolSize: 20, info: '北魏隐士。' },
+            { id: '冯亮', name: '冯亮', category: 23, symbolSize: 20, info: '北魏隐士。' },
+            { id: '郑修', name: '郑修', category: 23, symbolSize: 20, info: '北魏隐士。' },
+            { id: '崔廓', name: '崔廓', category: 23, symbolSize: 20, info: '隋隐士。' },
+            { id: '崔赜', name: '崔赜', category: 20, symbolSize: 20, info: '崔廓子，隋学者。' },
+            { id: '徐则', name: '徐则', category: 23, symbolSize: 20, info: '隋隐士。' },
+            { id: '张文诩', name: '张文诩', category: 23, symbolSize: 20, info: '隋隐士。' },
+
+            { id: '晁崇', name: '晁崇', category: 23, symbolSize: 20, info: '北魏天文学家。' },
+            { id: '庾季才', name: '庾季才', category: 23, symbolSize: 20, info: '北周、隋天文学家。' },
+            { id: '庾质', name: '庾质', category: 23, symbolSize: 20, info: '庾季才子，隋天文学家。' },
+            { id: '徐謇', name: '徐謇', category: 23, symbolSize: 20, info: '北魏、北齐医学家。' },
+            { id: '徐之才', name: '徐之才', category: 23, symbolSize: 20, info: '徐謇从孙，北齐医学家。' },
+            { id: '姚僧垣', name: '姚僧垣', category: 23, symbolSize: 20, info: '北周、隋医学家。' },
+            { id: '许智藏', name: '许智藏', category: 23, symbolSize: 20, info: '隋医学家。' },
+            { id: '万宝常', name: '万宝常', category: 23, symbolSize: 20, info: '隋音乐家。' },
+            { id: '蒋少游', name: '蒋少游', category: 23, symbolSize: 20, info: '北魏建筑家、艺术家。' },
+            { id: '何稠', name: '何稠', category: 23, symbolSize: 20, info: '隋建筑家。' },
+
+            { id: '王睿', name: '王睿', category: 24, symbolSize: 20, info: '北魏恩幸。' },
+            { id: '王仲兴', name: '王仲兴', category: 24, symbolSize: 20, info: '北魏恩幸。' },
+            { id: '赵修', name: '赵修', category: 24, symbolSize: 20, info: '北魏恩幸。' },
+            { id: '茹皓', name: '茹皓', category: 24, symbolSize: 20, info: '北魏恩幸。' },
+            { id: '侯刚', name: '侯刚', category: 24, symbolSize: 20, info: '北魏恩幸。' },
+            { id: '徐纥', name: '徐纥', category: 24, symbolSize: 20, info: '北魏恩幸。' },
+            { id: '宗爱', name: '宗爱', category: 24, symbolSize: 20, info: '北魏宦官，杀拓跋焘、拓跋余。' },
+            { id: '刘腾', name: '刘腾', category: 24, symbolSize: 20, info: '北魏宦官。' },
+            { id: '和士开', name: '和士开', category: 24, symbolSize: 20, info: '北齐恩幸。' },
+            { id: '穆提婆', name: '穆提婆', category: 24, symbolSize: 20, info: '北齐恩幸。' },
+            { id: '高阿那肱', name: '高阿那肱', category: 24, symbolSize: 20, info: '北齐恩幸。' },
+            { id: '韩凤', name: '韩凤', category: 24, symbolSize: 20, info: '北齐恩幸。' },
+
+            { id: '长孙虑', name: '长孙虑', category: 21, symbolSize: 15, info: '北魏孝行。' },
+            { id: '乞伏保', name: '乞伏保', category: 21, symbolSize: 15, info: '北魏孝行。' },
+            { id: '张元', name: '张元', category: 21, symbolSize: 15, info: '隋孝行。' },
+            { id: '王颁', name: '王颁', category: 21, symbolSize: 15, info: '隋孝行。' },
+            { id: '王頍', name: '王頍', category: 21, symbolSize: 15, info: '王颁弟，隋学者。' },
+            { id: '杨庆', name: '杨庆', category: 21, symbolSize: 15, info: '隋孝行。' },
+            { id: '华秋', name: '华秋', category: 21, symbolSize: 15, info: '隋孝行。' },
+            { id: '徐孝肃', name: '徐孝肃', category: 21, symbolSize: 15, info: '隋孝行。' },
+
+            { id: '于什门', name: '于什门', category: 21, symbolSize: 15, info: '北魏节义。' },
+            { id: '段进', name: '段进', category: 21, symbolSize: 15, info: '北魏节义。' },
+            { id: '朱长生', name: '朱长生', category: 21, symbolSize: 15, info: '北魏节义。' },
+            { id: '于提', name: '于提', category: 21, symbolSize: 15, info: '北魏节义。' },
+            { id: '游元', name: '游元', category: 21, symbolSize: 15, info: '隋节义。' },
+            { id: '张须陀', name: '张须陀', category: 22, symbolSize: 20, info: '隋大将。' },
+            { id: '杨善会', name: '杨善会', category: 21, symbolSize: 15, info: '隋节义。' },
+            { id: '卢楚', name: '卢楚', category: 21, symbolSize: 15, info: '隋节义。' },
+            { id: '尧君素', name: '尧君素', category: 21, symbolSize: 15, info: '隋节义。' },
+            { id: '陈孝意', name: '陈孝意', category: 21, symbolSize: 15, info: '隋节义。' },
+            { id: '张季珣', name: '张季珣', category: 21, symbolSize: 15, info: '隋节义。' },
+
+            { id: '张膺', name: '张膺', category: 22, symbolSize: 15, info: '北魏循吏。' },
+            { id: '路邕', name: '路邕', category: 22, symbolSize: 15, info: '北魏循吏。' },
+            { id: '明亮', name: '明亮', category: 22, symbolSize: 15, info: '北魏循吏。' },
+            { id: '孟业', name: '孟业', category: 22, symbolSize: 15, info: '北齐循吏。' },
+            { id: '苏琼', name: '苏琼', category: 22, symbolSize: 15, info: '北齐循吏。' },
+            { id: '梁彦光', name: '梁彦光', category: 22, symbolSize: 15, info: '隋循吏。' },
+            { id: '樊叔略', name: '樊叔略', category: 22, symbolSize: 15, info: '隋循吏。' },
+            { id: '公孙景茂', name: '公孙景茂', category: 22, symbolSize: 15, info: '隋循吏。' },
+            { id: '辛公义', name: '辛公义', category: 22, symbolSize: 15, info: '隋循吏。' },
+            { id: '柳俭', name: '柳俭', category: 22, symbolSize: 15, info: '隋循吏。' },
+            { id: '刘旷', name: '刘旷', category: 22, symbolSize: 15, info: '隋循吏。' },
+            { id: '王伽', name: '王伽', category: 22, symbolSize: 15, info: '隋循吏。' },
+            { id: '魏德深', name: '魏德深', category: 22, symbolSize: 15, info: '隋循吏。' },
+
+            { id: '谯国夫人洗氏', name: '洗夫人', category: 24, symbolSize: 20, info: '隋代列女，岭南少数民族首领。' },
+            { id: '郑善果母崔氏', name: '崔氏', category: 24, symbolSize: 15, info: '郑善果母，隋代列女。' },
+            { id: '孝女王舜', name: '王舜', category: 24, symbolSize: 15, info: '隋代孝女。' },
+            { id: '兰陵公主', name: '兰陵公主', category: 24, symbolSize: 15, info: '杨坚女，隋代列女。' },
+            { id: '南阳公主', name: '南阳公主', category: 24, symbolSize: 15, info: '杨广女，隋代列女。' },
+
+            { id: '赫连勃勃', name: '赫连勃勃', category: 26, symbolSize: 25, info: '夏国建立者，匈奴族。' },
+            { id: '慕容垂', name: '慕容垂', category: 26, symbolSize: 25, info: '后燕建立者，鲜卑慕容氏。' },
+            { id: '慕容德', name: '慕容德', category: 26, symbolSize: 20, info: '南燕建立者，鲜卑慕容氏。' },
+            { id: '姚苌', name: '姚苌', category: 26, symbolSize: 25, info: '后秦建立者，羌族。' },
+            { id: '姚兴', name: '姚兴', category: 26, symbolSize: 20, info: '姚苌子，后秦皇帝。' },
+            { id: '冯跋', name: '冯跋', category: 26, symbolSize: 20, info: '北燕建立者，汉族。' },
+            { id: '乞伏国仁', name: '乞伏国仁', category: 26, symbolSize: 20, info: '西秦建立者，鲜卑族。' },
+            { id: '沮渠蒙逊', name: '沮渠蒙逊', category: 26, symbolSize: 20, info: '北凉建立者，匈奴族。' },
+            { id: '萧詧', name: '萧詧', category: 26, symbolSize: 20, info: '后梁建立者，南朝梁宗室。' },
+            { id: '萧岿', name: '萧岿', category: 26, symbolSize: 20, info: '萧詧子，后梁皇帝。' },
+
+            { id: '高句丽', name: '高句丽', category: 27, symbolSize: 15, info: '东北古代民族政权。' },
+            { id: '百济', name: '百济', category: 27, symbolSize: 15, info: '朝鲜半岛古代政权。' },
+            { id: '新罗', name: '新罗', category: 27, symbolSize: 15, info: '朝鲜半岛古代政权。' },
+            { id: '日本', name: '日本', category: 27, symbolSize: 15, info: '日本国，古称倭国。' },
+            { id: '勿吉', name: '勿吉', category: 27, symbolSize: 15, info: '东北古代民族，靺鞨前身。' },
+            { id: '契丹', name: '契丹', category: 27, symbolSize: 15, info: '东北古代民族。' },
+            { id: '室韦', name: '室韦', category: 27, symbolSize: 15, info: '东北古代民族，蒙古前身。' },
+            { id: '流求', name: '流求', category: 27, symbolSize: 15, info: '今台湾，古称流求。' },
+            { id: '蛮', name: '蛮', category: 27, symbolSize: 15, info: '南方古代民族总称。' },
+            { id: '獠', name: '獠', category: 27, symbolSize: 15, info: '南方古代民族。' },
+            { id: '林邑', name: '林邑', category: 27, symbolSize: 15, info: '今越南中部，古称林邑。' },
+            { id: '赤土', name: '赤土', category: 27, symbolSize: 15, info: '东南亚古国。' },
+            { id: '真腊', name: '真腊', category: 27, symbolSize: 15, info: '今柬埔寨，古称真腊。' },
+            { id: '婆利', name: '婆利', category: 27, symbolSize: 15, info: '东南亚古国。' },
+            { id: '氐', name: '氐', category: 27, symbolSize: 15, info: '西北古代民族。' },
+            { id: '吐谷浑', name: '吐谷浑', category: 27, symbolSize: 15, info: '西北古代民族政权。' },
+            { id: '宕昌', name: '宕昌', category: 27, symbolSize: 15, info: '西北古代民族政权。' },
+            { id: '邓至', name: '邓至', category: 27, symbolSize: 15, info: '西北古代民族政权。' },
+            { id: '白兰', name: '白兰', category: 27, symbolSize: 15, info: '西北古代民族政权。' },
+            { id: '党项', name: '党项', category: 27, symbolSize: 15, info: '西北古代民族，西夏前身。' },
+            { id: '附国', name: '附国', category: 27, symbolSize: 15, info: '西南古代民族政权。' },
+            { id: '稽胡', name: '稽胡', category: 27, symbolSize: 15, info: '北方古代民族。' },
+            { id: '龟兹', name: '龟兹', category: 27, symbolSize: 15, info: '西域古国，今新疆库车。' },
+            { id: '疏勒', name: '疏勒', category: 27, symbolSize: 15, info: '西域古国，今新疆喀什。' },
+            { id: '乌孙', name: '乌孙', category: 27, symbolSize: 15, info: '西域古代民族政权。' },
+            { id: '悦般', name: '悦般', category: 27, symbolSize: 15, info: '西域古代民族政权。' },
+            { id: '渴盘陀', name: '渴盘陀', category: 27, symbolSize: 15, info: '西域古国，今新疆塔什库尔干。' },
+            { id: '鄯善', name: '鄯善', category: 27, symbolSize: 15, info: '西域古国，今新疆若羌。' },
+            { id: '焉耆', name: '焉耆', category: 27, symbolSize: 15, info: '西域古国，今新疆焉耆。' },
+            { id: '车师', name: '车师', category: 27, symbolSize: 15, info: '西域古国，今新疆吐鲁番。' },
+            { id: '粟特', name: '粟特', category: 27, symbolSize: 15, info: '中亚古代民族政权。' },
+            { id: '蠕蠕', name: '蠕蠕', category: 27, symbolSize: 15, info: '北方古代民族，即柔然。' },
+            { id: '匈奴', name: '匈奴', category: 27, symbolSize: 15, info: '北方古代民族。' },
+            { id: '突厥', name: '突厥', category: 27, symbolSize: 20, info: '北方古代民族政权。' },
+            { id: '铁勒', name: '铁勒', category: 27, symbolSize: 15, info: '北方古代民族。' },
+
+            { id: '秃发匹孤', name: '秃发匹孤', category: 0, symbolSize: 20, info: '拓跋诘汾子，秃发氏始祖，南凉建立者的先祖。' },
+            { id: '拓跋寔', name: '拓跋寔', category: 0, symbolSize: 20, info: '拓跋什翼犍子，世子，早逝，追尊为献明帝。' },
+            { id: '拓跋窟咄', name: '拓跋窟咄', category: 0, symbolSize: 20, info: '拓跋什翼犍子，与拓跋珪争位。' },
+            { id: '元钊', name: '元钊', category: 0, symbolSize: 20, info: '北魏幼主，临洮王元宝晖子，被胡太后立为帝，后被尔朱荣沉入黄河。' },
+            { id: '元晔', name: '元晔', category: 0, symbolSize: 25, info: '北魏长广王，尔朱荣侄女婿，被尔朱氏拥立为帝，后被废。' },
+            { id: '杨昭', name: '杨昭', category: 3, symbolSize: 25, info: '杨广长子，元德太子，早逝，追尊为孝成皇帝。' },
+            { id: '杨暕', name: '杨暕', category: 3, symbolSize: 25, info: '杨广次子，齐王，江都之变中被杀。' },
+            { id: '杨侗', name: '杨侗', category: 3, symbolSize: 25, info: '杨昭子，越王，洛阳被拥立为帝，后被王世充废杀。' },
+            { id: '高百年', name: '高百年', category: 10, symbolSize: 20, info: '高演子，乐陵王，被高湛所杀。' },
+
+            { id: '李延寿', name: '李延寿', category: 20, symbolSize: 20, info: '唐代史学家，著《南史》《北史》。' }
+        ];
+
+        var links = [
+            { source: '拓跋部', target: '拓跋毛', value: '直系' },
+            { source: '拓跋毛', target: '拓跋贷', value: '直系' },
+            { source: '拓跋贷', target: '拓跋观', value: '直系' },
+            { source: '拓跋观', target: '拓跋楼', value: '直系' },
+            { source: '拓跋楼', target: '拓跋越', value: '直系' },
+            { source: '拓跋越', target: '拓跋推寅', value: '直系' },
+            { source: '拓跋推寅', target: '拓跋利', value: '直系' },
+            { source: '拓跋利', target: '拓跋俟', value: '直系' },
+            { source: '拓跋俟', target: '拓跋肆', value: '直系' },
+            { source: '拓跋肆', target: '拓跋机', value: '直系' },
+            { source: '拓跋机', target: '拓跋盖', value: '直系' },
+            { source: '拓跋盖', target: '拓跋侩', value: '直系' },
+            { source: '拓跋侩', target: '拓跋邻', value: '直系' },
+            { source: '拓跋邻', target: '拓跋诘汾', value: '直系' },
+            { source: '拓跋诘汾', target: '拓跋力微', value: '子' },
+            { source: '拓跋诘汾', target: '秃发匹孤', value: '子' },
+
+            { source: '拓跋力微', target: '魏神元皇后窦氏', value: '皇后' },
+            { source: '拓跋力微', target: '拓跋沙漠汗', value: '子' },
+            { source: '拓跋力微', target: '拓跋悉鹿', value: '子' },
+            { source: '拓跋力微', target: '拓跋绰', value: '子' },
+            { source: '拓跋沙漠汗', target: '拓跋猗迤', value: '子' },
+            { source: '拓跋沙漠汗', target: '拓跋猗卢', value: '子' },
+            { source: '拓跋猗迤', target: '祁皇后', value: '皇后' },
+            { source: '拓跋猗迤', target: '拓跋普根', value: '子' },
+            { source: '拓跋猗迤', target: '拓跋贺傉', value: '子' },
+            { source: '拓跋猗迤', target: '拓跋纥那', value: '子' },
+            { source: '拓跋猗卢', target: '拓跋郁律', value: '侄' },
+            { source: '拓跋郁律', target: '拓跋翳槐', value: '子' },
+            { source: '拓跋郁律', target: '拓跋什翼犍', value: '子' },
+            { source: '拓跋什翼犍', target: '拓跋寔', value: '子' },
+            { source: '拓跋什翼犍', target: '拓跋窟咄', value: '子' },
+            { source: '拓跋寔', target: '拓跋珪', value: '子' },
+            { source: '拓跋珪', target: '拓跋嗣', value: '子' },
+            { source: '拓跋嗣', target: '拓跋焘', value: '子' },
+            { source: '拓跋焘', target: '拓跋晃', value: '子' },
+            { source: '拓跋晃', target: '拓跋濬', value: '子' },
+            { source: '拓跋濬', target: '拓跋弘', value: '子' },
+            { source: '拓跋濬', target: '文成文明皇后冯氏', value: '皇后' },
+            { source: '拓跋弘', target: '元宏', value: '子' },
+            { source: '元宏', target: '元恪', value: '子' },
+            { source: '元恪', target: '元诩', value: '子' },
+            { source: '元恪', target: '宣武灵皇后胡氏', value: '皇后' },
+            { source: '元诩', target: '元钊', value: '族亲' },
+            { source: '元勰', target: '元子攸', value: '子' },
+            { source: '元子攸', target: '元晔', value: '族亲' },
+            { source: '元晔', target: '元恭', value: '族亲' },
+            { source: '元恭', target: '元朗', value: '族亲' },
+            { source: '元修', target: '元宝炬', value: '族亲' },
+            { source: '元修', target: '元善见', value: '族亲' },
+            { source: '元宝炬', target: '元钦', value: '子' },
+            { source: '元宝炬', target: '元廓', value: '子' },
+
+            { source: '高欢', target: '齐武明皇后娄氏', value: '皇后' },
+            { source: '高欢', target: '高澄', value: '子' },
+            { source: '高欢', target: '高洋', value: '子' },
+            { source: '高欢', target: '高演', value: '子' },
+            { source: '高欢', target: '高湛', value: '子' },
+            { source: '高澄', target: '高孝琬', value: '子' },
+            { source: '高洋', target: '文宣皇后李氏', value: '皇后' },
+            { source: '高洋', target: '高殷', value: '子' },
+            { source: '高演', target: '高百年', value: '子' },
+            { source: '高湛', target: '武成皇后胡氏', value: '皇后' },
+            { source: '高湛', target: '高纬', value: '子' },
+            { source: '高湛', target: '高俨', value: '子' },
+            { source: '高纬', target: '后主皇后斛律氏', value: '皇后' },
+            { source: '高纬', target: '冯淑妃', value: '妃' },
+            { source: '高纬', target: '高恒', value: '子' },
+
+            { source: '宇文泰', target: '宇文觉', value: '子' },
+            { source: '宇文泰', target: '宇文毓', value: '子' },
+            { source: '宇文泰', target: '宇文邕', value: '子' },
+            { source: '宇文泰', target: '宇文宪', value: '子' },
+            { source: '宇文泰', target: '宇文直', value: '子' },
+            { source: '宇文泰', target: '宇文纯', value: '子' },
+            { source: '宇文泰', target: '宇文盛', value: '子' },
+            { source: '宇文泰', target: '宇文达', value: '子' },
+            { source: '宇文泰', target: '宇文通', value: '子' },
+            { source: '宇文泰', target: '宇文逌', value: '子' },
+            { source: '宇文毓', target: '明敬皇后独孤氏', value: '皇后' },
+            { source: '宇文邕', target: '宇文赟', value: '子' },
+            { source: '宇文赟', target: '宣皇后杨氏', value: '皇后' },
+            { source: '宇文赟', target: '宇文阐', value: '子' },
+
+            { source: '杨忠', target: '杨坚', value: '子' },
+            { source: '杨坚', target: '文献皇后独孤氏', value: '皇后' },
+            { source: '杨坚', target: '杨勇', value: '子' },
+            { source: '杨坚', target: '杨广', value: '子' },
+            { source: '杨坚', target: '杨俊', value: '子' },
+            { source: '杨坚', target: '杨秀', value: '子' },
+            { source: '杨坚', target: '杨谅', value: '子' },
+            { source: '杨广', target: '炀愍萧皇后', value: '皇后' },
+            { source: '杨广', target: '杨昭', value: '子' },
+            { source: '杨广', target: '杨暕', value: '子' },
+            { source: '杨昭', target: '杨侑', value: '子' },
+            { source: '杨昭', target: '杨侗', value: '子' },
+
+            { source: '尔朱荣', target: '尔朱文畅', value: '子' },
+            { source: '尔朱荣', target: '尔朱文略', value: '子' },
+            { source: '尔朱荣', target: '尔朱兆', value: '从子' },
+            { source: '尔朱荣', target: '尔朱彦伯', value: '从弟' },
+            { source: '尔朱荣', target: '尔朱仲远', value: '从弟' },
+            { source: '尔朱荣', target: '尔朱世隆', value: '从弟' },
+            { source: '尔朱荣', target: '尔朱度律', value: '从父弟' },
+            { source: '尔朱荣', target: '尔朱天光', value: '从祖兄子' },
+            { source: '尔朱彦伯', target: '尔朱敞', value: '子' },
+
+            { source: '贺拔岳', target: '贺拔胜', value: '兄' },
+            { source: '贺拔岳', target: '贺拔允', value: '兄' },
+
+            { source: '独孤信', target: '明敬皇后独孤氏', value: '女' },
+            { source: '独孤信', target: '文献皇后独孤氏', value: '女' },
+            { source: '独孤信', target: '独孤罗', value: '子' },
+
+            { source: '娄昭', target: '娄睿', value: '兄子' },
+            { source: '斛律金', target: '斛律光', value: '子' },
+            { source: '斛律金', target: '斛律羡', value: '子' },
+            { source: '斛律羌举', target: '斛律孝卿', value: '子' },
+
+            { source: '崔宏', target: '崔浩', value: '子' },
+
+            { source: '杨播', target: '杨椿', value: '弟' },
+            { source: '杨播', target: '杨顺', value: '弟' },
+            { source: '杨播', target: '杨津', value: '弟' },
+            { source: '杨椿', target: '杨昱', value: '子' },
+            { source: '杨津', target: '杨愔', value: '子' },
+
+            { source: '长孙嵩', target: '长孙道生', value: '从弟' },
+
+            { source: '于栗磾', target: '于洛拔', value: '子' },
+
+            { source: '苏绰', target: '苏威', value: '子' },
+            { source: '苏绰', target: '苏亮', value: '从兄' },
+
+            { source: '韦孝宽', target: '韦夐', value: '兄' },
+            { source: '韦夐', target: '韦世康', value: '子' },
+            { source: '韦瑱', target: '韦师', value: '子' },
+
+            { source: '柳虬', target: '柳桧', value: '弟' },
+            { source: '柳虬', target: '柳庆', value: '弟' },
+            { source: '柳庆', target: '柳机', value: '子' },
+            { source: '柳机', target: '柳述', value: '子' },
+
+            { source: '宇文贵', target: '宇文忻', value: '子' },
+            { source: '宇文贵', target: '宇文恺', value: '子' },
+
+            { source: '侯莫陈崇', target: '侯莫陈颖', value: '子' },
+            { source: '侯莫陈崇', target: '侯莫陈顺', value: '兄' },
+
+            { source: '王罴', target: '王长述', value: '孙' },
+            { source: '尉迟迥', target: '尉迟纲', value: '弟' },
+            { source: '尉迟纲', target: '尉迟运', value: '子' },
+
+            { source: '王盟', target: '王劢', value: '子' },
+            { source: '王盟', target: '王谊', value: '从孙' },
+
+            { source: '窦炽', target: '窦荣定', value: '兄子' },
+            { source: '窦炽', target: '窦毅', value: '兄子' },
+
+            { source: '阎庆', target: '阎毗', value: '子' },
+            { source: '史宁', target: '史雄', value: '子' },
+            { source: '史宁', target: '史祥', value: '子' },
+
+            { source: '宇文述', target: '宇文化及', value: '子' },
+            { source: '阴寿', target: '阴世师', value: '子' },
+            { source: '冯子琮', target: '冯慈明', value: '子' },
+
+            { source: '魏收', target: '魏季景', value: '族兄' },
+            { source: '魏收', target: '魏长贤', value: '族弟' },
+            { source: '魏季景', target: '魏澹', value: '子' },
+
+            { source: '颜之推', target: '颜之仪', value: '弟' },
+            { source: '崔廓', target: '崔赜', value: '子' },
+            { source: '庾季才', target: '庾质', value: '子' },
+            { source: '徐謇', target: '徐之才', value: '从孙' },
+            { source: '王颁', target: '王頍', value: '弟' },
+
+            { source: '贺讷', target: '拓跋珪', value: '舅' },
+            { source: '冯熙', target: '文成文明皇后冯氏', value: '兄' },
+            { source: '胡国珍', target: '宣武灵皇后胡氏', value: '父' },
+            { source: '胡国珍', target: '胡长粲', value: '从曾孙' },
+            { source: '高肇', target: '元恪', value: '舅' },
+
+            { source: '赫连勃勃', target: '赫连子悦', value: '族亲' },
+            { source: '萧詧', target: '萧岿', value: '子' },
+            { source: '萧宝夤', target: '萧赞', value: '从子' },
+
+            { source: '姚苌', target: '姚兴', value: '子' },
+
+            { source: '宗爱', target: '拓跋焘', value: '弑君' },
+            { source: '宗爱', target: '拓跋余', value: '弑君' },
+            { source: '刘腾', target: '宣武灵皇后胡氏', value: '专权' },
+
+            { source: '高欢', target: '孙腾', value: '臣' },
+            { source: '高欢', target: '高隆之', value: '臣' },
+            { source: '高欢', target: '司马子如', value: '臣' },
+            { source: '高欢', target: '斛律金', value: '臣' },
+
+            { source: '宇文泰', target: '周惠达', value: '臣' },
+            { source: '宇文泰', target: '苏绰', value: '臣' },
+            { source: '宇文泰', target: '韦孝宽', value: '臣' },
+            { source: '宇文泰', target: '达奚武', value: '臣' },
+            { source: '宇文泰', target: '赵贵', value: '臣' },
+            { source: '宇文泰', target: '独孤信', value: '臣' },
+            { source: '宇文泰', target: '侯莫陈崇', value: '臣' },
+            { source: '宇文泰', target: '尉迟迥', value: '甥' },
+            { source: '宇文泰', target: '贺兰祥', value: '甥' },
+
+            { source: '杨坚', target: '高颎', value: '臣' },
+            { source: '杨坚', target: '牛弘', value: '臣' },
+            { source: '杨坚', target: '李德林', value: '臣' },
+            { source: '杨坚', target: '苏威', value: '臣' },
+            { source: '杨坚', target: '杨素', value: '臣' },
+
+            { source: '刘焯', target: '刘炫', value: '友' },
+            { source: '徐遵明', target: '李业兴', value: '友' },
+
+            { source: '尔朱荣', target: '元子攸', value: '权臣' },
+            { source: '高欢', target: '元修', value: '权臣' },
+            { source: '宇文泰', target: '元宝炬', value: '权臣' },
+            { source: '杨坚', target: '宇文阐', value: '代周' },
+
+            { source: '王世充', target: '杨侗', value: '废立' },
+            { source: '宇文化及', target: '杨广', value: '弑君' },
+            { source: '司马德戡', target: '宇文化及', value: '同谋' },
+            { source: '裴虔通', target: '宇文化及', value: '同谋' },
+
+            { source: '贺拔岳', target: '侯莫陈悦', value: '被害' },
+            { source: '侯莫陈悦', target: '宇文泰', value: '敌对' },
+
+            { source: '崔浩', target: '拓跋焘', value: '被杀' },
+            { source: '元子攸', target: '尔朱荣', value: '诛杀' },
+            { source: '尔朱兆', target: '元子攸', value: '弑君' },
+
+            { source: '高洋', target: '元善见', value: '代魏' },
+            { source: '宇文觉', target: '元廓', value: '代魏' },
+
+            { source: '萧岿', target: '炀愍萧皇后', value: '女' },
+
+            { source: '杨丽华', target: '宇文赟', value: '皇后' },
+            { source: '杨丽华', target: '杨坚', value: '父女' },
+
+            { source: '独孤信', target: '杨忠', value: '同僚' },
+
+            { source: '拓跋焘', target: '拓跋翰', value: '子' },
+            { source: '拓跋晃', target: '拓跋天赐', value: '子' },
+            { source: '拓跋晃', target: '拓跋桢', value: '子' },
+            { source: '拓跋晃', target: '拓跋休', value: '子' },
+
+            { source: '元宏', target: '元愉', value: '子' },
+            { source: '元宏', target: '元怀', value: '子' },
+            { source: '元宏', target: '元怿', value: '子' },
+            { source: '元宏', target: '元悦', value: '子' },
+
+            { source: '高澄', target: '高孝瑜', value: '子' },
+            { source: '高澄', target: '高孝珩', value: '子' },
+            { source: '高澄', target: '高延宗', value: '子' },
+
+            { source: '宇文泰', target: '宇文颢', value: '兄' },
+            { source: '宇文颢', target: '宇文护', value: '子' },
+
+            { source: '杨素', target: '杨玄感', value: '子' },
+            { source: '杨素', target: '杨约', value: '弟' },
+
+            { source: '宇文护', target: '宇文觉', value: '废杀' },
+            { source: '宇文护', target: '宇文毓', value: '废杀' },
+            { source: '宇文护', target: '宇文邕', value: '被诛' },
+
+            { source: '高俨', target: '和士开', value: '诛杀' }
+        ];
+
+        var option = {
+            title: {
+                text: '北史人物关系图',
+                subtext: '基于《北史》100卷人物关系',
+                top: 'bottom',
+                left: 'right'
+            },
+            tooltip: {
+                trigger: 'item',
+                formatter: function (params) {
+                    if (params.dataType === 'edge') {
+                        return params.data.source + ' → ' + params.data.target + ': ' + params.data.value;
+                    }
+                    return params.name + '<br/>' + (params.data.info || '');
+                }
+            },
+            legend: [{
+                data: categories.map(function (a) {
+                    return a.name;
+                }),
+                selectedMode: true,
+                top: 10
+            }],
+            toolbox: {
+                show: true,
+                feature: {
+                    restore: { title: '重置' },
+                    saveAsImage: { title: '保存图片' }
+                }
+            },
+            animationDuration: 1500,
+            animationEasingUpdate: 'quinticInOut',
+            series: [
+                {
+                    name: '北史人物',
+                    type: 'graph',
+                    layout: 'force',
+                    data: nodes,
+                    links: links,
+                    categories: categories,
+                    roam: true,
+                    label: {
+                        show: true,
+                        position: 'right',
+                        formatter: '{b}'
+                    },
+                    lineStyle: {
+                        color: 'source',
+                        curveness: 0.3
+                    },
+                    force: {
+                        repulsion: 600,
+                        edgeLength: [100, 200],
+                        gravity: 0.1,
+                        layoutAnimation: true
+                    },
+                    emphasis: {
+                        focus: 'adjacency',
+                        lineStyle: {
+                            width: 5
+                        }
+                    },
+                    nodeScaleRatio: 0.4,
+                    draggable: true
+                }
+            ]
+        };
+
+        var myChart = echarts.init(document.getElementById('main'));
+        myChart.setOption(option);
+
+        document.getElementById('nodeCount').textContent = nodes.length;
+        document.getElementById('linkCount').textContent = links.length;
+
+        window.addEventListener('resize', function () {
+            myChart.resize();
+        });
+
+        myChart.on('click', function (params) {
+            if (params.dataType === 'node') {
+                document.getElementById('infoPanel').innerHTML =
+                    '<h3>' + params.name + '</h3>' +
+                    '<p><strong>类别:</strong> ' + categories[params.data.category].name + '</p>' +
+                    '<p><strong>信息:</strong> ' + (params.data.info || '暂无详细信息') + '</p>';
+            }
+        });
+
+        document.getElementById('searchBtn').addEventListener('click', function () {
+            var keyword = document.getElementById('searchInput').value.trim();
+            if (!keyword) {
+                alert('请输入搜索关键词');
+                return;
+            }
+            var foundNodes = nodes.filter(function (node) {
+                return node.name.indexOf(keyword) !== -1;
+            });
+            if (foundNodes.length === 0) {
+                alert('未找到相关人物');
+                return;
+            }
+            var highlightIds = foundNodes.map(function (node) { return node.id; });
+            var option = {
+                series: [{
+                    data: nodes.map(function (node) {
+                        return {
+                            id: node.id,
+                            name: node.name,
+                            category: node.category,
+                            symbolSize: node.symbolSize,
+                            info: node.info,
+                            itemStyle: {
+                                opacity: highlightIds.indexOf(node.id) !== -1 ? 1 : 0.2
+                            },
+                            label: {
+                                opacity: highlightIds.indexOf(node.id) !== -1 ? 1 : 0.2
+                            }
+                        };
+                    }),
+                    links: links.map(function (link) {
+                        var sourceInHighlight = highlightIds.indexOf(link.source) !== -1;
+                        var targetInHighlight = highlightIds.indexOf(link.target) !== -1;
+                        return {
+                            source: link.source,
+                            target: link.target,
+                            value: link.value,
+                            lineStyle: {
+                                opacity: (sourceInHighlight || targetInHighlight) ? 1 : 0.1
+                            }
+                        };
+                    })
+                }]
+            };
+            myChart.setOption(option, true);
+            document.getElementById('resetHighlight').style.display = 'inline-block';
+        });
+
+        document.getElementById('resetHighlight').addEventListener('click', function () {
+            myChart.setOption({
+                series: [{
+                    data: nodes.map(function (node) {
+                        return {
+                            id: node.id,
+                            name: node.name,
+                            category: node.category,
+                            symbolSize: node.symbolSize,
+                            info: node.info,
+                            itemStyle: {
+                                opacity: 1
+                            },
+                            label: {
+                                opacity: 1
+                            }
+                        };
+                    }),
+                    links: links.map(function (link) {
+                        return {
+                            source: link.source,
+                            target: link.target,
+                            value: link.value,
+                            lineStyle: {
+                                opacity: 0.5
+                            }
+                        };
+                    })
+                }]
+            }, true);
+            document.getElementById('resetHighlight').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
