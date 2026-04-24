@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>北史人物关系图</title>
+    <style>
+        body {
+            font-family: "SimSun", "Songti SC", serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+        #main {
+            width: 100%;
+            height: 95vh;
+            background-color: #fff;
+        }
+        .legend-container {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(255,255,255,0.9);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .info-panel {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(255,255,255,0.9);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+            max-width: 300px;
+        }
+        .info-panel h3 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            color: #333;
+        }
+        .info-panel p {
+            margin: 5px 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div id="main"></div>
+    <div class="legend-container">
+        <h3 style="margin:0 0 10px 0;font-size:16px;">图例</h3>
+        <div class="legend-item">
+            <div class="legend-color" style="background:#e74c3c;"></div>
+            <span>魏（拓跋氏/元氏）皇室</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background:#3498db;"></div>
+            <span>齐（高氏）皇室</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background:#2ecc71;"></div>
+            <span>周（宇文氏）皇室</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background:#9b59b6;"></div>
+            <span>隋（杨氏）皇室</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background:#f39c12;"></div>
+            <span>主要家族（崔卢李高等）</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background:#1abc9c;"></div>
+            <span>后妃</span>
+        </div>
+    </div>
+    <div class="info-panel" id="infoPanel">
+        <h3>人物信息</h3>
+        <p>点击节点查看详细信息</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script>
+        var myChart = echarts.init(document.getElementById('main'));
+
+        var categories = [
+            { name: '魏皇室', itemStyle: { color: '#e74c3c' } },
+            { name: '齐皇室', itemStyle: { color: '#3498db' } },
+            { name: '周皇室', itemStyle: { color: '#2ecc71' } },
+            { name: '隋皇室', itemStyle: { color: '#9b59b6' } },
+            { name: '主要家族', itemStyle: { color: '#f39c12' } },
+            { name: '后妃', itemStyle: { color: '#1abc9c' } }
+        ];
+
+        var nodes = [
+            { id: '拓跋部', name: '拓跋部', category: 0, symbolSize: 50, 
+              info: '鲜卑拓跋部早期首领，北魏皇室的先祖。从拓跋毛开始，历经数十代传至拓跋力微。' },
+            { id: '拓跋毛', name: '拓跋毛', category: 0, symbolSize: 30,
+              info: '鲜卑拓跋部首领，被追尊为成皇帝。' },
+            { id: '拓跋力微', name: '拓跋力微', category: 0, symbolSize: 35,
+              info: '鲜卑拓跋部首领，北魏神元皇帝，建立拓跋部落联盟。' },
+            { id: '拓跋沙漠汗', name: '拓跋沙漠汗', category: 0, symbolSize: 30,
+              info: '拓跋力微子，曾作为人质在曹魏，后被诸部大人所杀。' },
+            { id: '拓跋猗卢', name: '拓跋猗卢', category: 0, symbolSize: 35,
+              info: '拓跋禄官侄，统一拓跋三部，被西晋封为代王。' },
+            { id: '拓跋郁律', name: '拓跋郁律', category: 0, symbolSize: 30,
+              info: '拓跋弗子，拓跋猗卢侄，被追尊为平文皇帝。' },
+            { id: '拓跋什翼犍', name: '拓跋什翼犍', category: 0, symbolSize: 35,
+              info: '拓跋郁律子，建立代国，设置百官，制定法律。' },
+            { id: '拓跋珪', name: '拓跋珪\n（道武帝）', category: 0, symbolSize: 50,
+              info: '北魏开国皇帝，拓跋什翼犍孙。386年重建代国，同年改国号为魏，史称北魏。' },
+            { id: '拓跋嗣', name: '拓跋嗣\n（明元帝）', category: 0, symbolSize: 45,
+              info: '北魏第二位皇帝，拓跋珪长子。在位期间，内修庶政，外拓疆土。' },
+            { id: '拓跋焘', name: '拓跋焘\n（太武帝）', category: 0, symbolSize: 50,
+              info: '北魏第三位皇帝，拓跋嗣长子。统一北方，大破柔然，南击刘宋。' },
+            { id: '拓跋晃', name: '拓跋晃\n（景穆帝）', category: 0, symbolSize: 35,
+              info: '拓跋焘长子，立为太子，后被宦官宗爱所杀，追尊为景穆皇帝。' },
+            { id: '拓跋濬', name: '拓跋濬\n（文成帝）', category: 0, symbolSize: 40,
+              info: '拓跋晃长子，北魏第四位皇帝。在位期间，平定宗爱之乱，恢复佛教。' },
+            { id: '拓跋弘', name: '拓跋弘\n（献文帝）', category: 0, symbolSize: 40,
+              info: '拓跋濬长子，北魏第五位皇帝。后禅位于太子拓跋宏，自称太上皇。' },
+            { id: '元宏', name: '元宏\n（孝文帝）', category: 0, symbolSize: 55,
+              info: '拓跋弘长子，北魏第六位皇帝。推行汉化改革，迁都洛阳，改姓元氏。' },
+            { id: '元恪', name: '元恪\n（宣武帝）', category: 0, symbolSize: 45,
+              info: '元宏次子，北魏第七位皇帝。在位期间，北魏国力达到鼎盛。' },
+            { id: '元诩', name: '元诩\n（孝明帝）', category: 0, symbolSize: 40,
+              info: '元恪次子，北魏第八位皇帝。在位期间，胡太后专权，爆发六镇起义。' },
+            { id: '元子攸', name: '元子攸\n（孝庄帝）', category: 0, symbolSize: 40,
+              info: '北魏第九位皇帝，元勰子。诛杀尔朱荣，后被尔朱兆所杀。' },
+            { id: '元恭', name: '元恭\n（节闵帝）', category: 0, symbolSize: 30,
+              info: '北魏第十位皇帝，元羽子。被尔朱氏拥立，后被高欢所废。' },
+            { id: '元修', name: '元修\n（孝武帝）', category: 0, symbolSize: 40,
+              info: '北魏第十一位皇帝，元怀子。投奔宇文泰，北魏分裂为东西魏。' },
+            { id: '元宝炬', name: '元宝炬\n（文帝）', category: 0, symbolSize: 35,
+              info: '西魏第一位皇帝，元愉子。宇文泰拥立，在位期间推行府兵制。' },
+            { id: '元廓', name: '元廓\n（恭帝）', category: 0, symbolSize: 30,
+              info: '西魏第三位皇帝，元宝炬子。后禅位于宇文觉，西魏亡。' },
+            { id: '元善见', name: '元善见\n（孝静帝）', category: 0, symbolSize: 35,
+              info: '东魏唯一皇帝，元亶子。高欢拥立，后禅位于高洋，东魏亡。' },
+
+            { id: '高欢', name: '高欢\n（神武帝）', category: 1, symbolSize: 50,
+              info: '北齐奠基人，鲜卑化汉人。掌控东魏朝政，为北齐建立奠定基础。' },
+            { id: '高澄', name: '高澄\n（文襄帝）', category: 1, symbolSize: 45,
+              info: '高欢长子，东魏权臣。准备篡魏时被刺杀，追尊为文襄皇帝。' },
+            { id: '高洋', name: '高洋\n（文宣帝）', category: 1, symbolSize: 50,
+              info: '北齐开国皇帝，高欢次子。代魏建齐，前期有作为，后期暴虐。' },
+            { id: '高演', name: '高演\n（孝昭帝）', category: 1, symbolSize: 45,
+              info: '北齐第三位皇帝，高欢六子。废高殷自立，在位期间政治清明。' },
+            { id: '高湛', name: '高湛\n（武成帝）', category: 1, symbolSize: 45,
+              info: '北齐第四位皇帝，高欢九子。在位期间，北齐国力开始衰落。' },
+            { id: '高纬', name: '高纬\n（后主）', category: 1, symbolSize: 40,
+              info: '北齐第五位皇帝，高湛长子。在位期间，北齐政治腐败，最终灭亡。' },
+            { id: '高恒', name: '高恒\n（幼主）', category: 1, symbolSize: 30,
+              info: '北齐末代皇帝，高纬子。在位仅数日，北齐灭亡。' },
+            { id: '高浚', name: '高浚', category: 1, symbolSize: 30,
+              info: '高欢三子，封永安王，被高洋所杀。' },
+            { id: '高浟', name: '高浟', category: 1, symbolSize: 30,
+              info: '高欢五子，封彭城王，有政绩。' },
+            { id: '高涣', name: '高涣', category: 1, symbolSize: 30,
+              info: '高欢七子，封上党王，被高洋囚禁而死。' },
+            { id: '高湝', name: '高湝', category: 1, symbolSize: 30,
+              info: '高欢十子，封任城王，北齐灭亡时抵抗北周。' },
+            { id: '高孝琬', name: '高孝琬', category: 1, symbolSize: 30,
+              info: '高澄嫡子，封河间王，被高湛所杀。' },
+            { id: '高长恭', name: '高长恭\n（兰陵王）', category: 1, symbolSize: 40,
+              info: '高澄四子，封兰陵王。著名军事家，因功高震主被高纬赐死。' },
+            { id: '高延宗', name: '高延宗', category: 1, symbolSize: 30,
+              info: '高澄五子，封安德王，北齐灭亡时曾称帝。' },
+            { id: '高绍德', name: '高绍德', category: 1, symbolSize: 30,
+              info: '高洋次子，封太原王，被高湛所杀。' },
+            { id: '高俨', name: '高俨', category: 1, symbolSize: 30,
+              info: '高湛三子，封琅邪王，被高纬所杀。' },
+
+            { id: '宇文泰', name: '宇文泰\n（文帝）', category: 2, symbolSize: 55,
+              info: '北周奠基人，鲜卑宇文部。掌控西魏朝政，创立府兵制，为北周建立奠定基础。' },
+            { id: '宇文觉', name: '宇文觉\n（孝闵帝）', category: 2, symbolSize: 40,
+              info: '北周开国皇帝，宇文泰三子。代魏建周，后被宇文护所废。' },
+            { id: '宇文毓', name: '宇文毓\n（明帝）', category: 2, symbolSize: 45,
+              info: '北周第二位皇帝，宇文泰长子。被宇文护毒杀。' },
+            { id: '宇文邕', name: '宇文邕\n（武帝）', category: 2, symbolSize: 50,
+              info: '北周第三位皇帝，宇文泰四子。诛杀宇文护亲政，灭北齐统一北方。' },
+            { id: '宇文赟', name: '宇文赟\n（宣帝）', category: 2, symbolSize: 40,
+              info: '北周第四位皇帝，宇文邕长子。在位期间荒淫无道，北周开始衰落。' },
+            { id: '宇文阐', name: '宇文阐\n（静帝）', category: 2, symbolSize: 30,
+              info: '北周末代皇帝，宇文赟长子。后禅位于杨坚，北周亡。' },
+            { id: '宇文护', name: '宇文护', category: 2, symbolSize: 45,
+              info: '宇文泰侄，北周权臣。拥立宇文觉、宇文毓、宇文邕三帝，后被宇文邕诛杀。' },
+            { id: '宇文宪', name: '宇文宪', category: 2, symbolSize: 35,
+              info: '宇文泰五子，封齐王。杰出军事家，被宇文赟所杀。' },
+            { id: '宇文招', name: '宇文招', category: 2, symbolSize: 30,
+              info: '宇文泰七子，封赵王。企图诛杀杨坚，事败被杀。' },
+
+            { id: '杨坚', name: '杨坚\n（文帝）', category: 3, symbolSize: 55,
+              info: '隋朝开国皇帝，弘农杨氏。代周建隋，灭陈统一全国，开创开皇之治。' },
+            { id: '杨广', name: '杨广\n（炀帝）', category: 3, symbolSize: 50,
+              info: '隋朝第二位皇帝，杨坚次子。营建东都，开凿运河，三征高句丽，导致隋末大乱。' },
+            { id: '杨侑', name: '杨侑\n（恭帝）', category: 3, symbolSize: 30,
+              info: '隋朝第三位皇帝，杨广孙。李渊拥立，后禅位于李渊。' },
+            { id: '杨勇', name: '杨勇', category: 3, symbolSize: 40,
+              info: '杨坚长子，初立为太子，后被废为庶人。' },
+            { id: '杨俊', name: '杨俊', category: 3, symbolSize: 30,
+              info: '杨坚三子，封秦王，因奢侈被免官。' },
+            { id: '杨秀', name: '杨秀', category: 3, symbolSize: 30,
+              info: '杨坚四子，封蜀王，被杨广诬陷而废。' },
+            { id: '杨谅', name: '杨谅', category: 3, symbolSize: 30,
+              info: '杨坚五子，封汉王，杨广即位后起兵反叛，兵败被囚。' },
+
+            { id: '崔宏', name: '崔宏', category: 4, symbolSize: 40,
+              info: '北魏大臣，清河崔氏。参与制定北魏制度，官至吏部尚书。' },
+            { id: '崔浩', name: '崔浩', category: 4, symbolSize: 45,
+              info: '崔宏子，北魏杰出政治家、军事家。辅佐拓跋焘统一北方，后因国史之狱被诛。' },
+            { id: '崔逞', name: '崔逞', category: 4, symbolSize: 35,
+              info: '北魏大臣，清河崔氏。官至御史中丞，后被拓跋珪赐死。' },
+            { id: '崔休', name: '崔休', category: 4, symbolSize: 35,
+              info: '北魏大臣，清河崔氏。官至尚书右仆射，有政绩。' },
+            { id: '崔鉴', name: '崔鉴', category: 4, symbolSize: 30,
+              info: '北魏大臣，博陵崔氏。官至东徐州刺史。' },
+            { id: '崔辩', name: '崔辩', category: 4, symbolSize: 30,
+              info: '北魏大臣，博陵崔氏。官至平远将军。' },
+            { id: '崔挺', name: '崔挺', category: 4, symbolSize: 30,
+              info: '北魏大臣，博陵崔氏。官至光州刺史，有惠政。' },
+
+            { id: '卢玄', name: '卢玄', category: 4, symbolSize: 35,
+              info: '北魏大臣，范阳卢氏。首应拓跋焘征召，官至散骑常侍。' },
+            { id: '卢柔', name: '卢柔', category: 4, symbolSize: 30,
+              info: '北魏、西魏大臣，范阳卢氏。官至中书监。' },
+            { id: '卢同', name: '卢同', category: 4, symbolSize: 30,
+              info: '北魏大臣，范阳卢氏。官至侍中。' },
+
+            { id: '李灵', name: '李灵', category: 4, symbolSize: 35,
+              info: '北魏大臣，赵郡李氏。为拓跋晃师，官至平南将军。' },
+            { id: '李顺', name: '李顺', category: 4, symbolSize: 35,
+              info: '北魏大臣，赵郡李氏。官至安西将军，后被拓跋焘赐死。' },
+            { id: '李孝伯', name: '李孝伯', category: 4, symbolSize: 35,
+              info: '北魏大臣，赵郡李氏。官至散骑常侍，为拓跋焘所器重。' },
+            { id: '李弼', name: '李弼', category: 4, symbolSize: 40,
+              info: '西魏、北周大臣，辽东李氏。八柱国之一，官至太师。' },
+            { id: '李贤', name: '李贤', category: 4, symbolSize: 35,
+              info: '西魏、北周大臣，陇西李氏。官至柱国大将军。' },
+            { id: '李穆', name: '李穆', category: 4, symbolSize: 35,
+              info: '西魏、北周、隋大臣，陇西李氏。李贤弟，官至太师。' },
+
+            { id: '高允', name: '高允', category: 4, symbolSize: 40,
+              info: '北魏大臣，渤海高氏。历仕五帝，官至中书监。' },
+            { id: '高祐', name: '高祐', category: 4, symbolSize: 30,
+              info: '北魏大臣，渤海高氏。高允从祖弟，官至光禄大夫。' },
+            { id: '高乾', name: '高乾', category: 4, symbolSize: 35,
+              info: '北魏、东魏大臣，渤海高氏。高欢重要助手，后被元修赐死。' },
+            { id: '高昂', name: '高昂', category: 4, symbolSize: 35,
+              info: '北魏、东魏大将，渤海高氏。高乾弟，勇猛善战，后战死。' },
+
+            { id: '杨播', name: '杨播', category: 4, symbolSize: 35,
+              info: '北魏大臣，弘农杨氏。官至华州刺史。' },
+            { id: '杨椿', name: '杨椿', category: 4, symbolSize: 35,
+              info: '北魏大臣，弘农杨氏。杨播弟，官至太保。' },
+            { id: '杨津', name: '杨津', category: 4, symbolSize: 35,
+              info: '北魏大臣，弘农杨氏。杨椿弟，官至司空。' },
+            { id: '杨愔', name: '杨愔', category: 4, symbolSize: 35,
+              info: '北齐大臣，弘农杨氏。杨津子，官至尚书令，被高演所杀。' },
+            { id: '杨素', name: '杨素', category: 4, symbolSize: 40,
+              info: '隋大臣，弘农杨氏。杰出军事家，辅佐杨坚统一全国。' },
+            { id: '杨玄感', name: '杨玄感', category: 4, symbolSize: 35,
+              info: '隋大臣，杨素子。起兵反隋，兵败被杀。' },
+
+            { id: '斛律金', name: '斛律金', category: 4, symbolSize: 40,
+              info: '东魏、北齐大将，敕勒族。高欢重要助手，官至左丞相。' },
+            { id: '斛律光', name: '斛律光', category: 4, symbolSize: 40,
+              info: '北齐大将，斛律金子。杰出军事家，被高纬冤杀。' },
+            { id: '斛律羡', name: '斛律羡', category: 4, symbolSize: 35,
+              info: '北齐大臣，斛律金次子。斛律光弟，与光同被诛杀。' },
+
+            { id: '独孤信', name: '独孤信', category: 4, symbolSize: 40,
+              info: '西魏、北周大臣，八柱国之一。三女分别为周、隋、唐皇后。' },
+            { id: '尉迟迥', name: '尉迟迥', category: 4, symbolSize: 35,
+              info: '西魏、北周大将，宇文泰甥。官至相州总管，杨坚代周时起兵反叛。' },
+            { id: '尉迟纲', name: '尉迟纲', category: 4, symbolSize: 30,
+              info: '西魏、北周大臣，尉迟迥弟。官至柱国大将军。' },
+
+            { id: '尔朱荣', name: '尔朱荣', category: 4, symbolSize: 40,
+              info: '北魏权臣，契胡族。平定六镇起义，掌控朝政，后被元子攸诛杀。' },
+            { id: '尔朱兆', name: '尔朱兆', category: 4, symbolSize: 35,
+              info: '北魏大将，尔朱荣侄。攻杀元子攸，后被高欢击败自杀。' },
+            { id: '贺拔岳', name: '贺拔岳', category: 4, symbolSize: 35,
+              info: '北魏大将，宇文泰前上司。被侯莫陈悦刺杀，其部众归宇文泰。' },
+            { id: '侯莫陈悦', name: '侯莫陈悦', category: 4, symbolSize: 30,
+              info: '北魏大将，受高欢指使刺杀贺拔岳，后被宇文泰击败。' },
+
+            { id: '魏神元皇后窦氏', name: '窦氏\n（神元皇后）', category: 5, symbolSize: 30,
+              info: '拓跋力微皇后，生拓跋沙漠汗。' },
+            { id: '祁皇后', name: '祁氏\n（桓皇后）', category: 5, symbolSize: 30,
+              info: '拓跋猗迤皇后，生拓跋普根，曾临朝称制。' },
+            { id: '冯太后', name: '冯氏\n（文明太后）', category: 5, symbolSize: 40,
+              info: '拓跋濬皇后，元宏祖母。临朝称制，推行改革，为孝文帝汉化奠定基础。' },
+            { id: '胡太后', name: '胡氏\n（灵太后）', category: 5, symbolSize: 35,
+              info: '元恪妃，元诩母。临朝称制，后毒杀元诩，引发河阴之变。' },
+
+            { id: '娄太后', name: '娄氏\n（武明皇后）', category: 5, symbolSize: 40,
+              info: '高欢皇后，生高澄、高洋、高演、高湛等。' },
+            { id: '李祖娥', name: '李氏\n（文宣皇后）', category: 5, symbolSize: 35,
+              info: '高洋皇后，生高殷、高绍德。高湛即位后被辱。' },
+            { id: '胡皇后', name: '胡氏\n（武成皇后）', category: 5, symbolSize: 30,
+              info: '高湛皇后，高纬母。' },
+            { id: '穆皇后', name: '穆氏\n（后主皇后）', category: 5, symbolSize: 30,
+              info: '高纬皇后。' },
+            { id: '冯小怜', name: '冯小怜\n（淑妃）', category: 5, symbolSize: 30,
+              info: '高纬淑妃，甚受宠爱，北齐灭亡后被赐给宇文达。' },
+
+            { id: '元皇后', name: '元氏\n（文皇后）', category: 5, symbolSize: 30,
+              info: '元宝炬皇后，乙弗氏被废后立为皇后。' },
+            { id: '独孤皇后', name: '独孤氏\n（文献皇后）', category: 5, symbolSize: 40,
+              info: '杨坚皇后，独孤信女。参与朝政，与杨坚并称二圣。' },
+            { id: '萧皇后', name: '萧氏\n（愍皇后）', category: 5, symbolSize: 35,
+              info: '杨广皇后，南朝梁明帝女。' },
+            { id: '杨丽华', name: '杨氏\n（宣皇后）', category: 5, symbolSize: 30,
+              info: '杨坚长女，宇文赟皇后。' },
+
+            { id: '贺讷', name: '贺讷', category: 4, symbolSize: 30,
+              info: '拓跋珪舅，支持拓跋珪复国。' },
+            { id: '冯熙', name: '冯熙', category: 4, symbolSize: 30,
+              info: '冯太后兄，官至太师。' },
+            { id: '高肇', name: '高肇', category: 4, symbolSize: 30,
+              info: '元恪舅，官至司徒，专权用事。' },
+            { id: '胡国珍', name: '胡国珍', category: 4, symbolSize: 30,
+              info: '胡太后父，官至司徒。' }
+        ];
+
+        var links = [
+            { source: '拓跋部', target: '拓跋毛', value: '先祖' },
+            { source: '拓跋毛', target: '拓跋力微', value: '世系' },
+            { source: '拓跋力微', target: '拓跋沙漠汗', value: '父子' },
+            { source: '拓跋沙漠汗', target: '拓跋猗卢', value: '从父子' },
+            { source: '拓跋猗卢', target: '拓跋郁律', value: '从父子' },
+            { source: '拓跋郁律', target: '拓跋什翼犍', value: '父子' },
+            { source: '拓跋什翼犍', target: '拓跋珪\n（道武帝）', value: '祖孙' },
+            { source: '拓跋珪\n（道武帝）', target: '拓跋嗣\n（明元帝）', value: '父子' },
+            { source: '拓跋嗣\n（明元帝）', target: '拓跋焘\n（太武帝）', value: '父子' },
+            { source: '拓跋焘\n（太武帝）', target: '拓跋晃\n（景穆帝）', value: '父子' },
+            { source: '拓跋晃\n（景穆帝）', target: '拓跋濬\n（文成帝）', value: '父子' },
+            { source: '拓跋濬\n（文成帝）', target: '拓跋弘\n（献文帝）', value: '父子' },
+            { source: '拓跋弘\n（献文帝）', target: '元宏\n（孝文帝）', value: '父子' },
+            { source: '元宏\n（孝文帝）', target: '元恪\n（宣武帝）', value: '父子' },
+            { source: '元恪\n（宣武帝）', target: '元诩\n（孝明帝）', value: '父子' },
+            { source: '元子攸\n（孝庄帝）', target: '元恭\n（节闵帝）', value: '族亲' },
+            { source: '元修\n（孝武帝）', target: '元宝炬\n（文帝）', value: '从兄弟' },
+            { source: '元修\n（孝武帝）', target: '元善见\n（孝静帝）', value: '从兄弟' },
+            { source: '元宝炬\n（文帝）', target: '元廓\n（恭帝）', value: '父子' },
+
+            { source: '高欢\n（神武帝）', target: '高澄\n（文襄帝）', value: '父子' },
+            { source: '高欢\n（神武帝）', target: '高洋\n（文宣帝）', value: '父子' },
+            { source: '高欢\n（神武帝）', target: '高演\n（孝昭帝）', value: '父子' },
+            { source: '高欢\n（神武帝）', target: '高湛\n（武成帝）', value: '父子' },
+            { source: '高欢\n（神武帝）', target: '高浚', value: '父子' },
+            { source: '高欢\n（神武帝）', target: '高浟', value: '父子' },
+            { source: '高欢\n（神武帝）', target: '高涣', value: '父子' },
+            { source: '高欢\n（神武帝）', target: '高湝', value: '父子' },
+            { source: '高澄\n（文襄帝）', target: '高孝琬', value: '父子' },
+            { source: '高澄\n（文襄帝）', target: '高长恭\n（兰陵王）', value: '父子' },
+            { source: '高澄\n（文襄帝）', target: '高延宗', value: '父子' },
+            { source: '高洋\n（文宣帝）', target: '高殷', value: '父子' },
+            { source: '高洋\n（文宣帝）', target: '高绍德', value: '父子' },
+            { source: '高湛\n（武成帝）', target: '高纬\n（后主）', value: '父子' },
+            { source: '高湛\n（武成帝）', target: '高俨', value: '父子' },
+            { source: '高纬\n（后主）', target: '高恒\n（幼主）', value: '父子' },
+            { source: '高洋\n（文宣帝）', target: '高演\n（孝昭帝）', value: '兄弟' },
+            { source: '高演\n（孝昭帝）', target: '高湛\n（武成帝）', value: '兄弟' },
+
+            { source: '宇文泰\n（文帝）', target: '宇文觉\n（孝闵帝）', value: '父子' },
+            { source: '宇文泰\n（文帝）', target: '宇文毓\n（明帝）', value: '父子' },
+            { source: '宇文泰\n（文帝）', target: '宇文邕\n（武帝）', value: '父子' },
+            { source: '宇文泰\n（文帝）', target: '宇文宪', value: '父子' },
+            { source: '宇文泰\n（文帝）', target: '宇文招', value: '父子' },
+            { source: '宇文邕\n（武帝）', target: '宇文赟\n（宣帝）', value: '父子' },
+            { source: '宇文赟\n（宣帝）', target: '宇文阐\n（静帝）', value: '父子' },
+            { source: '宇文觉\n（孝闵帝）', target: '宇文毓\n（明帝）', value: '兄弟' },
+            { source: '宇文毓\n（明帝）', target: '宇文邕\n（武帝）', value: '兄弟' },
+            { source: '宇文护', target: '宇文觉\n（孝闵帝）', value: '堂兄弟' },
+            { source: '宇文护', target: '宇文毓\n（明帝）', value: '堂兄弟' },
+            { source: '宇文护', target: '宇文邕\n（武帝）', value: '堂兄弟' },
+
+            { source: '杨坚\n（文帝）', target: '杨勇', value: '父子' },
+            { source: '杨坚\n（文帝）', target: '杨广\n（炀帝）', value: '父子' },
+            { source: '杨坚\n（文帝）', target: '杨俊', value: '父子' },
+            { source: '杨坚\n（文帝）', target: '杨秀', value: '父子' },
+            { source: '杨坚\n（文帝）', target: '杨谅', value: '父子' },
+            { source: '杨广\n（炀帝）', target: '杨侑\n（恭帝）', value: '祖孙' },
+            { source: '杨勇', target: '杨广\n（炀帝）', value: '兄弟' },
+
+            { source: '崔宏', target: '崔浩', value: '父子' },
+            { source: '卢玄', target: '卢柔', value: '族亲' },
+            { source: '卢玄', target: '卢同', value: '族亲' },
+            { source: '李灵', target: '李顺', value: '族亲' },
+            { source: '李灵', target: '李孝伯', value: '族亲' },
+            { source: '李贤', target: '李穆', value: '兄弟' },
+            { source: '高允', target: '高祐', value: '从兄弟' },
+            { source: '高乾', target: '高昂', value: '兄弟' },
+            { source: '杨播', target: '杨椿', value: '兄弟' },
+            { source: '杨椿', target: '杨津', value: '兄弟' },
+            { source: '杨津', target: '杨愔', value: '父子' },
+            { source: '杨素', target: '杨玄感', value: '父子' },
+            { source: '杨素', target: '杨约', value: '兄弟' },
+            { source: '斛律金', target: '斛律光', value: '父子' },
+            { source: '斛律金', target: '斛律羡', value: '父子' },
+            { source: '斛律光', target: '斛律羡', value: '兄弟' },
+            { source: '尉迟迥', target: '尉迟纲', value: '兄弟' },
+            { source: '尔朱荣', target: '尔朱兆', value: '从父子' },
+            { source: '贺拔岳', target: '侯莫陈悦', value: '敌对' },
+
+            { source: '拓跋力微', target: '魏神元皇后窦氏', value: '夫妻' },
+            { source: '拓跋濬\n（文成帝）', target: '冯太后', value: '夫妻' },
+            { source: '元恪\n（宣武帝）', target: '胡太后', value: '夫妻' },
+            { source: '高欢\n（神武帝）', target: '娄太后', value: '夫妻' },
+            { source: '高洋\n（文宣帝）', target: '李祖娥', value: '夫妻' },
+            { source: '高湛\n（武成帝）', target: '胡皇后', value: '夫妻' },
+            { source: '高纬\n（后主）', target: '穆皇后', value: '夫妻' },
+            { source: '高纬\n（后主）', target: '冯小怜', value: '夫妻' },
+            { source: '杨坚\n（文帝）', target: '独孤皇后', value: '夫妻' },
+            { source: '杨广\n（炀帝）', target: '萧皇后', value: '夫妻' },
+            { source: '宇文赟\n（宣帝）', target: '杨丽华', value: '夫妻' },
+
+            { source: '贺讷', target: '拓跋珪\n（道武帝）', value: '舅甥' },
+            { source: '冯熙', target: '冯太后', value: '兄妹' },
+            { source: '高肇', target: '元恪\n（宣武帝）', value: '舅甥' },
+            { source: '胡国珍', target: '胡太后', value: '父女' },
+            { source: '独孤信', target: '独孤皇后', value: '父女' },
+            { source: '杨坚\n（文帝）', target: '杨丽华', value: '父女' },
+            { source: '宇文泰\n（文帝）', target: '尉迟迥', value: '舅甥' },
+
+            { source: '元修\n（孝武帝）', target: '高欢\n（神武帝）', value: '君臣' },
+            { source: '元修\n（孝武帝）', target: '宇文泰\n（文帝）', value: '君臣' },
+            { source: '元善见\n（孝静帝）', target: '高欢\n（神武帝）', value: '君臣' },
+            { source: '元宝炬\n（文帝）', target: '宇文泰\n（文帝）', value: '君臣' },
+            { source: '高洋\n（文宣帝）', target: '元善见\n（孝静帝）', value: '代魏' },
+            { source: '宇文觉\n（孝闵帝）', target: '元廓\n（恭帝）', value: '代魏' },
+            { source: '杨坚\n（文帝）', target: '宇文阐\n（静帝）', value: '代周' },
+            { source: '高欢\n（神武帝）', target: '宇文泰\n（文帝）', value: '东西对峙' },
+            { source: '宇文邕\n（武帝）', target: '高纬\n（后主）', value: '周灭齐' },
+
+            { source: '高欢\n（神武帝）', target: '高乾', value: '君臣' },
+            { source: '高欢\n（神武帝）', target: '高昂', value: '君臣' },
+            { source: '高欢\n（神武帝）', target: '斛律金', value: '君臣' },
+            { source: '高洋\n（文宣帝）', target: '杨愔', value: '君臣' },
+            { source: '高纬\n（后主）', target: '斛律光', value: '君臣' },
+            { source: '高纬\n（后主）', target: '高长恭\n（兰陵王）', value: '君臣' },
+            { source: '宇文泰\n（文帝）', target: '李弼', value: '君臣' },
+            { source: '宇文泰\n（文帝）', target: '独孤信', value: '君臣' },
+            { source: '宇文泰\n（文帝）', target: '尉迟迥', value: '君臣' },
+            { source: '宇文邕\n（武帝）', target: '宇文宪', value: '君臣' },
+            { source: '杨坚\n（文帝）', target: '杨素', value: '君臣' },
+            { source: '杨广\n（炀帝）', target: '杨素', value: '君臣' },
+
+            { source: '拓跋珪\n（道武帝）', target: '崔宏', value: '君臣' },
+            { source: '拓跋焘\n（太武帝）', target: '崔浩', value: '君臣' },
+            { source: '拓跋焘\n（太武帝）', target: '李顺', value: '君臣' },
+            { source: '元恪\n（宣武帝）', target: '高肇', value: '君臣' },
+            { source: '元诩\n（孝明帝）', target: '胡太后', value: '母子' },
+            { source: '元子攸\n（孝庄帝）', target: '尔朱荣', value: '君臣' },
+            { source: '尔朱荣', target: '高欢\n（神武帝）', value: '君臣' },
+            { source: '尔朱荣', target: '贺拔岳', value: '君臣' },
+            { source: '尔朱荣', target: '侯莫陈悦', value: '君臣' }
+        ];
+
+        var option = {
+            title: {
+                text: '北史人物关系图',
+                subtext: '涵盖魏、齐、周、隋四朝主要人物关系',
+                left: 'center',
+                textStyle: {
+                    fontSize: 24,
+                    fontWeight: 'bold'
+                }
+            },
+            tooltip: {
+                trigger: 'item',
+                formatter: function(params) {
+                    if (params.dataType === 'node') {
+                        return params.name + '<br/>' + (params.data.info || '');
+                    } else {
+                        return params.data.source + ' → ' + params.data.target + '<br/>' + params.data.value;
+                    }
+                }
+            },
+            legend: {
+                show: false
+            },
+            series: [
+                {
+                    name: '北史人物',
+                    type: 'graph',
+                    layout: 'force',
+                    data: nodes,
+                    links: links,
+                    categories: categories,
+                    roam: true,
+                    label: {
+                        show: true,
+                        position: 'bottom',
+                        formatter: '{b}',
+                        fontSize: 12,
+                        color: '#333'
+                    },
+                    lineStyle: {
+                        color: 'source',
+                        curveness: 0.3,
+                        width: 2
+                    },
+                    emphasis: {
+                        focus: 'adjacency',
+                        lineStyle: {
+                            width: 4
+                        }
+                    },
+                    force: {
+                        repulsion: 500,
+                        gravity: 0.1,
+                        edgeLength: [80, 200],
+                        layoutAnimation: true
+                    }
+                }
+            ]
+        };
+
+        myChart.setOption(option);
+
+        myChart.on('click', function(params) {
+            if (params.dataType === 'node') {
+                var infoPanel = document.getElementById('infoPanel');
+                var info = params.data.info || '暂无详细信息';
+                var category = params.data.category;
+                var categoryName = categories[category].name;
+                
+                infoPanel.innerHTML = '<h3>' + params.name.replace(/\n/g, ' - ') + '</h3>' +
+                    '<p><strong>类别：</strong>' + categoryName + '</p>' +
+                    '<p>' + info + '</p>';
+            }
+        });
+
+        window.addEventListener('resize', function() {
+            myChart.resize();
+        });
+    </script>
+</body>
+</html>
