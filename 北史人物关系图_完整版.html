@@ -136,7 +136,8 @@
     </div>
     <div class="search-box">
         <input type="text" id="searchInput" placeholder="搜索人物名称...">
-        <button onclick="searchNode()">搜索</button>
+        <button id="searchBtn">搜索</button>
+        <button id="resetHighlight" style="display:none;">重置高亮</button>
     </div>
     <div class="stats-box" id="statsBox">
         <strong>统计信息</strong><br>
@@ -889,6 +890,16 @@
             { id: '突厥', name: '突厥', category: 27, symbolSize: 20, info: '北方古代民族政权。' },
             { id: '铁勒', name: '铁勒', category: 27, symbolSize: 15, info: '北方古代民族。' },
 
+            { id: '秃发匹孤', name: '秃发匹孤', category: 0, symbolSize: 20, info: '拓跋诘汾子，秃发氏始祖，南凉建立者的先祖。' },
+            { id: '拓跋寔', name: '拓跋寔', category: 0, symbolSize: 20, info: '拓跋什翼犍子，世子，早逝，追尊为献明帝。' },
+            { id: '拓跋窟咄', name: '拓跋窟咄', category: 0, symbolSize: 20, info: '拓跋什翼犍子，与拓跋珪争位。' },
+            { id: '元钊', name: '元钊', category: 0, symbolSize: 20, info: '北魏幼主，临洮王元宝晖子，被胡太后立为帝，后被尔朱荣沉入黄河。' },
+            { id: '元晔', name: '元晔', category: 0, symbolSize: 25, info: '北魏长广王，尔朱荣侄女婿，被尔朱氏拥立为帝，后被废。' },
+            { id: '杨昭', name: '杨昭', category: 3, symbolSize: 25, info: '杨广长子，元德太子，早逝，追尊为孝成皇帝。' },
+            { id: '杨暕', name: '杨暕', category: 3, symbolSize: 25, info: '杨广次子，齐王，江都之变中被杀。' },
+            { id: '杨侗', name: '杨侗', category: 3, symbolSize: 25, info: '杨昭子，越王，洛阳被拥立为帝，后被王世充废杀。' },
+            { id: '高百年', name: '高百年', category: 10, symbolSize: 20, info: '高演子，乐陵王，被高湛所杀。' },
+
             { id: '李延寿', name: '李延寿', category: 20, symbolSize: 20, info: '唐代史学家，著《南史》《北史》。' }
         ];
 
@@ -936,7 +947,7 @@
             { source: '元宏', target: '元恪', value: '子' },
             { source: '元恪', target: '元诩', value: '子' },
             { source: '元恪', target: '宣武灵皇后胡氏', value: '皇后' },
-            { source: '元诩', target: '元钊', value: '侄' },
+            { source: '元诩', target: '元钊', value: '族亲' },
             { source: '元勰', target: '元子攸', value: '子' },
             { source: '元子攸', target: '元晔', value: '族亲' },
             { source: '元晔', target: '元恭', value: '族亲' },
@@ -945,7 +956,6 @@
             { source: '元修', target: '元善见', value: '族亲' },
             { source: '元宝炬', target: '元钦', value: '子' },
             { source: '元宝炬', target: '元廓', value: '子' },
-            { source: '元善见', target: '元善见', value: '东魏帝' },
 
             { source: '高欢', target: '齐武明皇后娄氏', value: '皇后' },
             { source: '高欢', target: '高澄', value: '子' },
@@ -1014,20 +1024,6 @@
             { source: '斛律羌举', target: '斛律孝卿', value: '子' },
 
             { source: '崔宏', target: '崔浩', value: '子' },
-            { source: '崔玄伯', target: '崔浩', value: '子' },
-            { source: '崔浩', target: '崔浩', value: '北魏名臣' },
-
-            { source: '卢玄', target: '卢度世', value: '子' },
-            { source: '卢度世', target: '卢渊', value: '子' },
-            { source: '卢度世', target: '卢敏', value: '子' },
-            { source: '卢度世', target: '卢昶', value: '子' },
-            { source: '卢度世', target: '卢尚之', value: '子' },
-
-            { source: '李灵', target: '李浑', value: '子' },
-            { source: '李浑', target: '李湛', value: '子' },
-            { source: '李灵', target: '李绘', value: '从孙' },
-            { source: '李灵', target: '李公绪', value: '从孙' },
-            { source: '李裔', target: '李雄', value: '子' },
 
             { source: '杨播', target: '杨椿', value: '弟' },
             { source: '杨播', target: '杨顺', value: '弟' },
@@ -1036,13 +1032,8 @@
             { source: '杨津', target: '杨愔', value: '子' },
 
             { source: '长孙嵩', target: '长孙道生', value: '从弟' },
-            { source: '长孙道生', target: '长孙观', value: '孙' },
-            { source: '长孙观', target: '长孙稚', value: '子' },
 
             { source: '于栗磾', target: '于洛拔', value: '子' },
-            { source: '于洛拔', target: '于烈', value: '子' },
-            { source: '于洛拔', target: '于忠', value: '子' },
-            { source: '于烈', target: '于劲', value: '子' },
 
             { source: '苏绰', target: '苏威', value: '子' },
             { source: '苏绰', target: '苏亮', value: '从兄' },
@@ -1102,10 +1093,6 @@
 
             { source: '姚苌', target: '姚兴', value: '子' },
 
-            { source: '崔暹', target: '崔暹', value: '北齐大臣' },
-            { source: '和士开', target: '和士开', value: '北齐恩幸' },
-            { source: '穆提婆', target: '高阿那肱', value: '同僚' },
-            { source: '韩凤', target: '高阿那肱', value: '同僚' },
             { source: '宗爱', target: '拓跋焘', value: '弑君' },
             { source: '宗爱', target: '拓跋余', value: '弑君' },
             { source: '刘腾', target: '宣武灵皇后胡氏', value: '专权' },
@@ -1131,16 +1118,6 @@
             { source: '杨坚', target: '苏威', value: '臣' },
             { source: '杨坚', target: '杨素', value: '臣' },
 
-            { source: '高颎', target: '贺若弼', value: '同僚' },
-            { source: '高颎', target: '韩擒虎', value: '同僚' },
-
-            { source: '魏收', target: '魏书', value: '著述' },
-            { source: '李延寿', target: '南史', value: '著述' },
-            { source: '李延寿', target: '北史', value: '著述' },
-            { source: '颜之推', target: '颜氏家训', value: '著述' },
-            { source: '郦道元', target: '水经注', value: '著述' },
-            { source: '庾信', target: '庾子山集', value: '著述' },
-
             { source: '刘焯', target: '刘炫', value: '友' },
             { source: '徐遵明', target: '李业兴', value: '友' },
 
@@ -1164,22 +1141,12 @@
             { source: '高洋', target: '元善见', value: '代魏' },
             { source: '宇文觉', target: '元廓', value: '代魏' },
 
-            { source: '突厥', target: '隋朝', value: '战争' },
-            { source: '高句丽', target: '隋朝', value: '战争' },
-
             { source: '萧岿', target: '炀愍萧皇后', value: '女' },
 
             { source: '杨丽华', target: '宇文赟', value: '皇后' },
             { source: '杨丽华', target: '杨坚', value: '父女' },
 
             { source: '独孤信', target: '杨忠', value: '同僚' },
-
-            { source: '李虎', target: '李昞', value: '子' },
-            { source: '李昞', target: '李渊', value: '子' },
-
-            { source: '拓跋珪', target: '拓跋仪', value: '从弟' },
-            { source: '拓跋珪', target: '拓跋遵', value: '从弟' },
-            { source: '拓跋珪', target: '拓跋虔', value: '从弟' },
 
             { source: '拓跋焘', target: '拓跋翰', value: '子' },
             { source: '拓跋晃', target: '拓跋天赐', value: '子' },
@@ -1191,7 +1158,6 @@
             { source: '元宏', target: '元怿', value: '子' },
             { source: '元宏', target: '元悦', value: '子' },
 
-            { source: '高欢', target: '高澄', value: '子' },
             { source: '高澄', target: '高孝瑜', value: '子' },
             { source: '高澄', target: '高孝珩', value: '子' },
             { source: '高澄', target: '高延宗', value: '子' },
@@ -1199,24 +1165,14 @@
             { source: '宇文泰', target: '宇文颢', value: '兄' },
             { source: '宇文颢', target: '宇文护', value: '子' },
 
-            { source: '杨坚', target: '杨瓒', value: '弟' },
-            { source: '杨坚', target: '杨整', value: '弟' },
-            { source: '杨坚', target: '杨嵩', value: '弟' },
-            { source: '杨坚', target: '杨爽', value: '弟' },
-
             { source: '杨素', target: '杨玄感', value: '子' },
             { source: '杨素', target: '杨约', value: '弟' },
-
-            { source: '柳敬言', target: '陈叔宝', value: '母' },
 
             { source: '宇文护', target: '宇文觉', value: '废杀' },
             { source: '宇文护', target: '宇文毓', value: '废杀' },
             { source: '宇文护', target: '宇文邕', value: '被诛' },
 
-            { source: '高俨', target: '和士开', value: '诛杀' },
-
-            { source: '元怿', target: '元乂', value: '被害' },
-            { source: '元乂', target: '宣武灵皇后胡氏', value: '被诛' }
+            { source: '高俨', target: '和士开', value: '诛杀' }
         ];
 
         var option = {
@@ -1282,11 +1238,7 @@
                         }
                     },
                     nodeScaleRatio: 0.4,
-                    draggable: true,
-                    lineStyle: {
-                        color: 'source',
-                        curveness: 0.3
-                    }
+                    draggable: true
                 }
             ]
         };
@@ -1294,13 +1246,16 @@
         var myChart = echarts.init(document.getElementById('main'));
         myChart.setOption(option);
 
+        document.getElementById('nodeCount').textContent = nodes.length;
+        document.getElementById('linkCount').textContent = links.length;
+
         window.addEventListener('resize', function () {
             myChart.resize();
         });
 
         myChart.on('click', function (params) {
             if (params.dataType === 'node') {
-                document.getElementById('info').innerHTML =
+                document.getElementById('infoPanel').innerHTML =
                     '<h3>' + params.name + '</h3>' +
                     '<p><strong>类别:</strong> ' + categories[params.data.category].name + '</p>' +
                     '<p><strong>信息:</strong> ' + (params.data.info || '暂无详细信息') + '</p>';
